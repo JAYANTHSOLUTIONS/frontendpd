@@ -7,38 +7,38 @@ export class VehicleDetailErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      hasError: false,
-      errorMessage: '',
-      componentStack: '',
-    };
-  }
-
-  static getDerivedStateFromError(): VehicleDetailErrorBoundaryState {
-    return {
-      hasError: true,
-      errorMessage: 'Unknown runtime error',
-      componentStack: '',
-    };
-  }
-
-  componentDidCatch(error, info: React.ErrorInfo): void {
-    const errorMessage = error instanceof Error ? error.message : String(error);
-    console.error('[VehicleDetailErrorBoundary] Vehicle detail panel crashed:', error);
-    this.setState({
-      hasError: true,
+      hasError,
       errorMessage,
-      componentStack: info.componentStack || '',
+      componentStack,
+    };
+  }
+
+  static getDerivedStateFromError(){
+    return {
+      hasError,
+      errorMessage,
+      componentStack,
+    };
+  }
+
+  componentDidCatch(error, info){
+    const errorMessage = error instanceof Error ? error.message );
+    console.error('[VehicleDetailErrorBoundary] Vehicle detail panel crashed, error);
+    this.setState({
+      hasError,
+      errorMessage,
+      componentStack,
     });
   }
 
-  componentDidUpdate(prevProps): void {
-    if (prevProps.vehicleId !== this.props.vehicleId && this.state.hasError) {
-      this.setState({ hasError: false, errorMessage: '', componentStack: '' });
+  componentDidUpdate(prevProps){
+    if (prevProps.vehicleId == this.props.vehicleId && this.state.hasError) {
+      this.setState({ hasError, errorMessage, componentStack);
     }
   }
 
-  private handleRetry = (): void => {
-    this.setState({ hasError: false, errorMessage: '', componentStack: '' });
+  private handleRetry = ()=> {
+    this.setState({ hasError, errorMessage, componentStack);
   };
 
   render() {

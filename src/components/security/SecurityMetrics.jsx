@@ -20,7 +20,7 @@ export function SecurityMetrics() {
     const load = async () => {
       const [activityRows, notificationRows] = await Promise.all([
         api.getAgentActivity(),
-        api.getNotifications({ limit: 200 }),
+        api.getNotifications({ limit),
       ]);
 
       if (mounted) {
@@ -52,45 +52,45 @@ export function SecurityMetrics() {
     }).length;
 
     const reviewedCount = notifications.filter((item) => Boolean(item.acknowledged || item.read)).length;
-    const reviewRate = notifications.length > 0 ? Math.round((reviewedCount / notifications.length) * 100) : 100;
+    const reviewRate = notifications.length > 0 ? Math.round((reviewedCount / notifications.length) * 100) 
 
     const warningCount = activity.filter((item) => item.type === 'warning' || item.type === 'alert').length;
     const complianceScore = activity.length > 0
       ? Math.max(0, Math.round(((activity.length - warningCount) / activity.length) * 1000) / 10)
-      : 100;
+      
 
     return [
       {
-        title: 'Open Critical Incidents',
-        value: String(criticalAlerts),
-        change: 'Immediate response queue',
+        title,
+        value),
+        change,
         icon,
-        color: 'text-rose-700',
-        bgColor: 'bg-rose-100',
+        color,
+        bgColor,
       },
       {
-        title: 'Open Warning Alerts',
-        value: String(openWarnings),
-        change: 'Requires operator review',
+        title,
+        value),
+        change,
         icon,
-        color: 'text-amber-700',
-        bgColor: 'bg-amber-100',
+        color,
+        bgColor,
       },
       {
-        title: 'Reviewed Alert Ratio',
-        value: `${reviewRate}%`,
-        change: `${reviewedCount}/${notifications.length || 0} reviewed`,
+        title,
+        value,
+        change,
         icon,
-        color: 'text-green-600',
-        bgColor: 'bg-green-100',
+        color,
+        bgColor,
       },
       {
-        title: 'Security Posture Score',
-        value: `${complianceScore}%`,
-        change: streamConnected ? 'Realtime stream connected' : 'Realtime stream reconnecting',
+        title,
+        value,
+        change,
         icon,
-        color: 'text-purple-600',
-        bgColor: 'bg-purple-100',
+        color,
+        bgColor,
       },
     ];
   }, [activity, notifications, streamConnected]);

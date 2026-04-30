@@ -9,7 +9,7 @@ import { cn } from "./utils";
 function Checkbox({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 

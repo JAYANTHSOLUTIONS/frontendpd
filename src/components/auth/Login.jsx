@@ -9,7 +9,7 @@ import { GoogleLogin } from '@react-oauth/google'; // Import Google SDK
 import { authApi } from '../../services/authApi';
 
 
-export function Login({ onLogin, onSwitchToRegister }: LoginProps) {
+export function Login({ onLogin, onSwitchToRegister }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   
@@ -18,7 +18,7 @@ export function Login({ onLogin, onSwitchToRegister }: LoginProps) {
   const [error, setError] = useState('');
 
   // 1. Standard Email/Password Login
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError('');
@@ -27,7 +27,7 @@ export function Login({ onLogin, onSwitchToRegister }: LoginProps) {
       const data = await authApi.login(email, password);
       onLogin(data.token);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Server error. Is auth service running?');
+      setError(err instanceof Error ? err.message );
     } finally {
       setLoading(false);
     }
@@ -42,7 +42,7 @@ export function Login({ onLogin, onSwitchToRegister }: LoginProps) {
       const data = await authApi.googleLogin(String(credentialResponse?.credential || ''));
       onLogin(data.token);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Network error connecting to Google auth endpoint');
+      setError(err instanceof Error ? err.message );
     } finally {
       setLoading(false);
     }
@@ -113,7 +113,7 @@ export function Login({ onLogin, onSwitchToRegister }: LoginProps) {
                         
                         Signing in...
                     
-                ) : (
+                ) 
                     'Sign In'
                 )}
             

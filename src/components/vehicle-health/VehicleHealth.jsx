@@ -4,7 +4,7 @@ import { VehicleDetailPanel } from './VehicleDetailPanel';
 import { VehicleDetailErrorBoundary } from './VehicleDetailErrorBoundary';
 
 
-export function VehicleHealth({ onOpenDiagnosisAgent }: VehicleHealthProps) {
+export function VehicleHealth({ onOpenDiagnosisAgent }) {
   const [selectedVehicle, setSelectedVehicle] = useState(null);
 
   return (

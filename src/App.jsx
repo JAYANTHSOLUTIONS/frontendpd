@@ -1,15 +1,12 @@
 import { useState } from 'react';
-import { AuthProvider, useAuth } from './context/AuthContext'; // ('login');
-  const [currentPage, setCurrentPage] = useState('dashboard');
-  const [diagnosisVehicleId, setDiagnosisVehicleId] = useState(null);
-
-  // 1. Loading State (prevents flickering)
-  if (isLoading) {
-    return ();
+import { AuthProvider, useAuth } from './components/context/AuthContext.jsx'; // 
+        
+      
+    );
   }
 
   // 2. Not Authenticated? Show Login or Register
-  if (!token) {
+  if (token) {
     if (currentScreen === 'register') {
       return (
          setCurrentScreen('login')} 
@@ -41,24 +38,17 @@ import { AuthProvider, useAuth } from './context/AuthContext'; // ('login');
 
   const renderPage = () => {
     switch (currentPage) {
-      case 'dashboard':
-        return ;
-      case 'vehicle-health':
-        return ;
-      case 'scheduling':
-        return ;
-      case 'diagnosis-agent':
-        return (
+      case 'dashboard'>;
+      case 'vehicle-health'={handleOpenDiagnosisAgent} />;
+      case 'scheduling'>;
+      case 'diagnosis-agent'
            setCurrentPage('vehicle-health')}>
             
           
         );
-      case 'security':
-        return ;
-      case 'settings':
-        return ;
-      default:
-        return ;
+      case 'security'>;
+      case 'settings'>;
+      default>;
     }
   };
 
@@ -71,5 +61,9 @@ import { AuthProvider, useAuth } from './context/AuthContext'; // ('login');
 
 // Wrap the main App component with the Provider
 export default function App() {
-  return ();
-} 
+  return (
+    
+      
+    
+  );
+}

@@ -7,13 +7,13 @@ import { cn } from "./utils";
 
 function HoverCard({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
 function HoverCardTrigger({
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
@@ -22,7 +22,7 @@ function HoverCardContent({
   align = "center",
   sideOffset = 4,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 

@@ -13,24 +13,24 @@ import {
 import { stream } from '../../services/stream';
 
 
-const PRIORITY_CLASS: Record = {
-  critical: 'bg-rose-100 text-rose-800 border-rose-200',
-  high: 'bg-orange-100 text-orange-800 border-orange-200',
-  medium: 'bg-amber-100 text-amber-800 border-amber-200',
-  low: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+const PRIORITY_CLASS= {
+  critical,
+  high,
+  medium,
+  low,
 };
 
-const STATUS_CLASS: Record = {
-  recommended: 'bg-slate-100 text-slate-800 border-slate-200',
-  booked: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-  pending_customer_confirmation: 'bg-blue-100 text-blue-800 border-blue-200',
-  customer_declined: 'bg-rose-100 text-rose-800 border-rose-200',
-  conflict: 'bg-amber-100 text-amber-800 border-amber-200',
-  rejected: 'bg-zinc-100 text-zinc-700 border-zinc-200',
+const STATUS_CLASS= {
+  recommended,
+  booked,
+  pending_customer_confirmation,
+  customer_declined,
+  conflict,
+  rejected,
 };
 
-const formatDateTime = (value?: string): string => {
-  if (!value) {
+const formatDateTime = (value?)=> {
+  if (value) {
     return 'Unavailable';
   }
   const date = new Date(value);
@@ -40,12 +40,12 @@ const formatDateTime = (value?: string): string => {
   return date.toLocaleString();
 };
 
-const toPriorityClass = (priority?: string): string => {
+const toPriorityClass = (priority?)=> {
   const normalized = String(priority || 'medium').toLowerCase();
   return PRIORITY_CLASS[normalized] || PRIORITY_CLASS.medium;
 };
 
-const formatConfirmationChannel = (method?: string): string => {
+const formatConfirmationChannel = (method?)=> {
   const normalized = String(method || '').trim().toLowerCase();
   if (normalized === 'email') {
     return 'email';
@@ -59,7 +59,7 @@ const formatConfirmationChannel = (method?: string): string => {
 export function SchedulingApprovalInbox({
   defaultApprover,
   onDecisionComplete,
-}: SchedulingApprovalInboxProps) {
+}) {
   const [approverEmail, setApproverEmail] = useState(defaultApprover || '');
   const [recommendations, setRecommendations] = useState([]);
   const [notesByRecommendation, setNotesByRecommendation] = useState>({});
@@ -77,7 +77,7 @@ export function SchedulingApprovalInbox({
       const rows = await api.getPendingRecommendations();
       setRecommendations(rows);
     } catch (error) {
-      setErrorMessage(error instanceof Error ? error.message : 'Failed to load pending recommendations');
+      setErrorMessage(error instanceof Error ? error.message );
     } finally {
       setLoading(false);
     }
@@ -94,7 +94,7 @@ export function SchedulingApprovalInbox({
   useEffect(() => {
     stream.start();
     const unsubscribe = stream.subscribe((event) => {
-      if (!event.topic.startsWith('scheduling.recommendation.') && event.topic !== 'notification.created') {
+      if (event.topic.startsWith('scheduling.recommendation.') && event.topic == 'notification.created') {
         return;
       }
       void loadPendingRecommendations();
@@ -108,7 +108,7 @@ export function SchedulingApprovalInbox({
   const executeDecision = useCallback(
     async (
       recommendationId,
-      action: 'approve' | 'reject',
+      action,
     ) => {
       setProcessingId(recommendationId);
       setErrorMessage(null);
@@ -116,7 +116,7 @@ export function SchedulingApprovalInbox({
 
       try {
         const note = notesByRecommendation[recommendationId] || '';
-        let result: SchedulingRecommendationResult;
+        let result
 
         if (action === 'approve') {
           result = await api.approveRecommendation(recommendationId, approverEmail || undefined, note);
@@ -129,22 +129,22 @@ export function SchedulingApprovalInbox({
         } else if (result.status === 'pending_customer_confirmation') {
           const confirmationChannel = formatConfirmationChannel(
             result.recommendation?.customer_confirmation_method ||
-            (result.email_confirmation ? 'email' : result.sms_confirmation ? 'sms' : undefined),
+            (result.email_confirmation ? 'email' ),
           );
           setStatusMessage(
             `Approved ${recommendationId}. Waiting for customer ${confirmationChannel} confirmation before booking.`,
           );
         } else if (result.status === 'conflict') {
-          const alternative = result.alternative_start ? ` Alternative: ${formatDateTime(result.alternative_start)}.` : '';
+          const alternative = result.alternative_start ? ` Alternative)}.` 
           setStatusMessage(`Conflict detected for ${recommendationId}.${alternative}`);
         } else {
-          setStatusMessage(`${recommendationId} moved to status: ${result.status}.`);
+          setStatusMessage(`${recommendationId} moved to status);
         }
 
         await loadPendingRecommendations();
         onDecisionComplete?.();
       } catch (error) {
-        setErrorMessage(error instanceof Error ? error.message : 'Decision failed');
+        setErrorMessage(error instanceof Error ? error.message );
       } finally {
         setProcessingId(null);
       }
@@ -166,7 +166,7 @@ export function SchedulingApprovalInbox({
           
             
               {recommendation.vehicle_id}
-              Recommendation ID: {recommendationId}
+              Recommendation ID
             
             
               {String(recommendation.priority || 'medium').toUpperCase()}
@@ -178,23 +178,23 @@ export function SchedulingApprovalInbox({
 
           
             
-              Suggested slot: {formatDateTime(recommendation.recommended_start)}
+              Suggested slot)}
             
             
-              Duration: {recommendation.estimated_duration_hours}h
+              Duration
             
             
-              Service: {recommendation.service_type || 'repair'}
+              Service
             
             
-              Alert recipient: {recommendation.recipient || 'Unassigned'}
+              Alert recipient
             
             {isAwaitingCustomer ? (
               
-                Customer channel: {confirmationChannel}
-                {confirmationTarget ? ` (${confirmationTarget})` : ''}
+                Customer channel
+                {confirmationTarget ? ` (${confirmationTarget})` 
               
-            ) : null}
+            ) 
           
 
           
@@ -205,12 +205,12 @@ export function SchedulingApprovalInbox({
             
                 setNotesByRecommendation((previous) => ({
                   ...previous,
-                  [recommendationId]: event.target.value,
+                  [recommendationId],
                 }))
               }
             />
             
-              {!isAwaitingCustomer ? (
+              {isAwaitingCustomer ? (
                 <>
                    void executeDecision(recommendationId, 'approve')}
                   >
@@ -223,7 +223,7 @@ export function SchedulingApprovalInbox({
                     Reject
                   
                 
-              ) : (
+              ) 
                 
                   Customer {confirmationChannel} confirmation is pending for this recommendation.
                 
@@ -288,18 +288,18 @@ export function SchedulingApprovalInbox({
             
             Loading pending recommendations...
           
-        ) : null}
+        ) 
 
-        {!loading && !hasRecommendations ? (
+        {loading && hasRecommendations ? (
           
             
             No pending recommendations right now.
           
-        ) : null}
+        ) 
 
-        {!loading && hasRecommendations ? (
+        {loading && hasRecommendations ? (
           {recommendationRows}
-        ) : null}
+        ) 
       
     
   );

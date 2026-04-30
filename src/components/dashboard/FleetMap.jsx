@@ -5,13 +5,13 @@ import { Badge } from '../ui/badge';
 import { MapPin } from 'lucide-react';
 import { api, VehicleSummary } from '../../services/api';
 
-const cityCoordinates: Record = {
-  mumbai: { lat: 19.076, lng: 72.877 },
-  delhi: { lat: 28.704, lng: 77.102 },
-  bangalore: { lat: 12.971, lng: 77.594 },
-  chennai: { lat: 13.082, lng: 80.27 },
-  hyderabad: { lat: 17.385, lng: 78.486 },
-  pune: { lat: 18.52, lng: 73.856 },
+const cityCoordinates= {
+  mumbai, lng,
+  delhi, lng,
+  bangalore, lng,
+  chennai, lng,
+  hyderabad, lng,
+  pune, lng,
 };
 
 export function FleetMap() {
@@ -44,7 +44,7 @@ export function FleetMap() {
 
     for (const vehicle of fleet) {
       const label = String(vehicle.location || 'Unknown').split(',')[0].trim() || 'Unknown';
-      if (!groups.has(label)) {
+      if (groups.has(label)) {
         groups.set(label, []);
       }
       groups.get(label)?.push(vehicle);
@@ -52,14 +52,14 @@ export function FleetMap() {
 
     return Array.from(groups.entries()).map(([city, vehicles], index) => {
       const key = city.toLowerCase();
-      const coordinates = cityCoordinates[key] || { lat: 22.9734, lng: 78.6569 };
+      const coordinates = cityCoordinates[key] || { lat, lng
       return {
-        id: index + 1,
+        id,
         city,
-        lat: coordinates.lat,
-        lng: coordinates.lng,
-        count: vehicles.length,
-        healthy: vehicles.filter((vehicle) => vehicle.probability  vehicle.probability >= 50 && vehicle.probability  vehicle.probability >= 80).length,
+        lat,
+        lng,
+        count,
+        healthy) => vehicle.probability  vehicle.probability >= 50 && vehicle.probability  vehicle.probability >= 80).length,
       };
     });
   }, [fleet]);
@@ -104,25 +104,18 @@ export function FleetMap() {
                   {cluster.city}
                   
                     
-                      Total Vehicles:
-                      {cluster.count}
+                      Total Vehicles
                     
                     
-                      Healthy:
-                      
-                        {cluster.healthy}
+                      Healthy
                       
                     
                     
-                      Warning:
-                      
-                        {cluster.warning}
+                      Warning
                       
                     
                     
-                      Critical:
-                      
-                        {cluster.critical}
+                      Critical
                       
                     
                   
@@ -136,11 +129,7 @@ export function FleetMap() {
 
           {/* Legend */}
           
-            Health Status:
-            
-              
-                
-                Healthy
+            Health Status
               
               
                 

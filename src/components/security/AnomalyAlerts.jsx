@@ -8,16 +8,16 @@ import { stream } from '../../services/stream';
 
 
 
-const formatTimestamp = (value?: string): string => {
-  const parsed = value ? new Date(value) : null;
-  if (!parsed || Number.isNaN(parsed.getTime())) {
+const formatTimestamp = (value?)=> {
+  const parsed = value ? new Date(value) 
+  if (parsed || Number.isNaN(parsed.getTime())) {
     return value || 'Unknown time';
   }
   return parsed.toLocaleString();
 };
 
-const formatDateOnly = (value?: string): string => {
-  if (!value) {
+const formatDateOnly = (value?)=> {
+  if (value) {
     return 'Not available';
   }
 
@@ -28,12 +28,12 @@ const formatDateOnly = (value?: string): string => {
   return parsed.toLocaleDateString();
 };
 
-const toNumber = (value): number | null => {
+const toNumber = (value)=> {
   const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : null;
+  return Number.isFinite(parsed) ? parsed 
 };
 
-const inferRootCause = (alertReason, diagnosis?: string, telematics?: { engine_temp_c?: number; oil_pressure_psi?: number; battery_voltage?: number; rpm?: number; coolant_temp_c?: number }): string => {
+const inferRootCause = (alertReason, diagnosis?, telematics?)=> {
   const reason = alertReason.toLowerCase();
   const diag = (diagnosis || '').toLowerCase();
 
@@ -47,14 +47,14 @@ const inferRootCause = (alertReason, diagnosis?: string, telematics?: { engine_t
   return 'Combined UEBA and telematics signals show an anomalous operating pattern requiring preventative inspection.';
 };
 
-const computeProposedDate = (riskScore?: number, explicitDate?: string): string => {
+const computeProposedDate = (riskScore?, explicitDate?)=> {
   if (explicitDate) {
     return formatDateOnly(explicitDate);
   }
 
-  const score = Number.isFinite(Number(riskScore)) ? Number(riskScore) : 50;
+  const score = Number.isFinite(Number(riskScore)) ? Number(riskScore) 
   const now = new Date();
-  const daysToAdd = score >= 85 ? 1 : score >= 70 ? 3 : score >= 50 ? 7 : 14;
+  const daysToAdd = score >= 85 ? 1 >= 70 ? 3 >= 50 ? 7 
   now.setDate(now.getDate() + daysToAdd);
   return now.toLocaleDateString();
 };
@@ -73,7 +73,7 @@ export function AnomalyAlerts() {
     let mounted = true;
 
     const load = async () => {
-      const rows = await api.getNotifications({ limit: 30 });
+      const rows = await api.getNotifications({ limit);
       if (mounted) {
         setNotifications(rows);
       }
@@ -107,42 +107,42 @@ export function AnomalyAlerts() {
       .slice(0, 10)
       .map((item) => {
         const type = String(item.notification_type || '').toLowerCase();
-        const severity = type === 'critical' ? 'critical' : 'warning';
+        const severity = type === 'critical' ? 'critical' 
         return {
-          id: item.id || `${item.vehicle_id}-${item.sent_at}`,
-          notificationId: item.id,
-          vehicleId: item.vehicle_id,
-          timestamp: formatTimestamp(item.sent_at),
+          id,
+          notificationId,
+          vehicleId,
+          timestamp),
           severity,
-          agent: 'UEBA Monitor',
-          action: item.title || 'Alert raised',
-          blocked: severity === 'critical',
-          reason: item.message || 'No additional context provided',
-          response: item.acknowledged
+          agent,
+          action,
+          blocked=== 'critical',
+          reason,
+          response
             ? 'Alert acknowledged by operator.'
-            : 'Alert is active and waiting for review.',
+            ,
         };
       });
   }, [notifications]);
 
   useEffect(() => {
-    if (!alerts.length) {
+    if (alerts.length) {
       setSelectedAlertId(null);
       return;
     }
 
-    if (!selectedAlertId || !alerts.some((alert) => alert.id === selectedAlertId)) {
+    if (selectedAlertId || alerts.some((alert) => alert.id === selectedAlertId)) {
       setSelectedAlertId(alerts[0].id);
     }
   }, [alerts, selectedAlertId]);
 
   useEffect(() => {
-    if (!pendingScrollAlertId || pendingScrollAlertId !== selectedAlertId) {
+    if (pendingScrollAlertId || pendingScrollAlertId == selectedAlertId) {
       return;
     }
 
     const panel = detailPanelRef.current;
-    if (!panel) {
+    if (panel) {
       return;
     }
 
@@ -152,8 +152,8 @@ export function AnomalyAlerts() {
 
     if (isOutOfView) {
       panel.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
+        behavior,
+        block,
       });
     }
 
@@ -179,17 +179,17 @@ export function AnomalyAlerts() {
         await api.markNotificationRead(alert.notificationId);
       }
 
-      setReviewedLocalIds((previous) => (previous.includes(alert.id) ? previous : [...previous, alert.id]));
+      setReviewedLocalIds((previous) => (previous.includes(alert.id) ? previous , alert.id]));
     } catch {
       // Keep UI responsive even when backend endpoint is temporarily unavailable.
-      setReviewedLocalIds((previous) => (previous.includes(alert.id) ? previous : [...previous, alert.id]));
+      setReviewedLocalIds((previous) => (previous.includes(alert.id) ? previous , alert.id]));
     } finally {
       setProcessingReviewId(null);
     }
   };
 
   const handleViewFullLog = () => {
-    if (!selectedAlert) {
+    if (selectedAlert) {
       return;
     }
 
@@ -203,14 +203,14 @@ export function AnomalyAlerts() {
         const proposedScheduleDate = computeProposedDate(prediction?.risk_score, prediction?.scheduled_date);
 
         setIncidentSummary({
-          generatedAt: new Date().toLocaleString(),
-          vehicleId: selectedAlert.vehicleId,
-          riskScore: prediction?.risk_score,
-          riskLevel: prediction?.risk_level,
-          diagnosis: prediction?.diagnosis,
+          generatedAt).toLocaleString(),
+          vehicleId,
+          riskScore,
+          riskLevel,
+          diagnosis,
           rootCause,
           proposedScheduleDate,
-          alertContext: selectedAlert.reason,
+          alertContext,
         });
       } finally {
         setSummaryLoadingId(null);
@@ -224,13 +224,13 @@ export function AnomalyAlerts() {
     const generatedAt = new Date().toISOString();
     const report = [
       '# UEBA Incident Report',
-      `Generated: ${generatedAt}`,
-      `Incident ID: ${alert.id}`,
-      `Notification ID: ${alert.notificationId || 'N/A'}`,
-      `Vehicle: ${alert.vehicleId || 'N/A'}`,
-      `Severity: ${alert.severity.toUpperCase()}`,
-      `Agent: ${alert.agent}`,
-      `Timestamp: ${alert.timestamp}`,
+      `Generated,
+      `Incident ID,
+      `Notification ID,
+      `Vehicle,
+      `Severity)}`,
+      `Agent,
+      `Timestamp,
       '',
       '## Action Attempted',
       alert.action,
@@ -240,13 +240,13 @@ export function AnomalyAlerts() {
       '',
       '## UEBA Response',
       alert.response,
-      incidentSummary && incidentSummary.vehicleId === alert.vehicleId ? '' : '',
-      incidentSummary && incidentSummary.vehicleId === alert.vehicleId ? '## AI Incident Summary' : '',
-      incidentSummary && incidentSummary.vehicleId === alert.vehicleId ? `Root Cause: ${incidentSummary.rootCause}` : '',
-      incidentSummary && incidentSummary.vehicleId === alert.vehicleId ? `Proposed Schedule Date: ${incidentSummary.proposedScheduleDate}` : '',
+      incidentSummary && incidentSummary.vehicleId === alert.vehicleId ? '' ,
+      incidentSummary && incidentSummary.vehicleId === alert.vehicleId ? '## AI Incident Summary' ,
+      incidentSummary && incidentSummary.vehicleId === alert.vehicleId ? `Root Cause,
+      incidentSummary && incidentSummary.vehicleId === alert.vehicleId ? `Proposed Schedule Date,
     ].join('\n');
 
-    const blob = new Blob([report], { type: 'text/markdown;charset=utf-8' });
+    const blob = new Blob([report], { type=utf-8' });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
@@ -280,7 +280,7 @@ export function AnomalyAlerts() {
           
             No UEBA anomalies detected from live notifications.
           
-        ) : (
+        ) 
           
             
               {alerts.map((alert) => {
@@ -292,8 +292,8 @@ export function AnomalyAlerts() {
                       isSelected
                         ? alert.severity === 'critical'
                           ? 'border-rose-300 bg-rose-50'
-                          : 'border-amber-300 bg-amber-50'
-                        : 'border-slate-200 bg-white hover:bg-slate-50'
+                          
+                        
                     }`}
                   >
                     
@@ -307,7 +307,7 @@ export function AnomalyAlerts() {
                     
                     
                        {alert.timestamp}
-                      {isReviewed ? 'Reviewed' : 'Open'}
+                      {isReviewed ? 'Reviewed' 
                     
                   
                 );
@@ -346,12 +346,12 @@ export function AnomalyAlerts() {
 
                   
                     
-                      {summaryLoadingId === selectedAlert.id ? 'Generating AI Summary...' : 'View Full Log'}
+                      {summaryLoadingId === selectedAlert.id ? 'Generating AI Summary...' 
                     
                      void markReviewed(selectedAlert)}
                       disabled={processingReviewId === selectedAlert.id}
                     >
-                       {processingReviewId === selectedAlert.id ? 'Marking...' : 'Mark'}
+                       {processingReviewId === selectedAlert.id ? 'Marking...' 
                     
                      handleGenerateIncidentReport(selectedAlert)}>Generate Incident Report
                   
@@ -360,26 +360,26 @@ export function AnomalyAlerts() {
                     
                       
                         AI Full Incident Summary
-                        Generated: {incidentSummary.generatedAt}
+                        Generated
                       
                       
                         
-                          Vehicle: {incidentSummary.vehicleId}
+                          Vehicle
                         
                         
-                          Risk:{' '}
-                          {toNumber(incidentSummary.riskScore) !== null ? `${incidentSummary.riskScore} (${incidentSummary.riskLevel || 'UNKNOWN'})` : 'Not available'}
+                          Risk
+                          {toNumber(incidentSummary.riskScore) == null ? `${incidentSummary.riskScore} (${incidentSummary.riskLevel || 'UNKNOWN'})` 
                         
                       
                       
-                        Why This Alert Was Created: {incidentSummary.rootCause}
+                        Why This Alert Was Created
                       
                       
-                        Telematics + Diagnosis Summary:{' '}
+                        Telematics + Diagnosis Summary
                         {incidentSummary.diagnosis || incidentSummary.alertContext}
                       
                       
-                        Proposed Schedule Date: {incidentSummary.proposedScheduleDate}
+                        Proposed Schedule Date
                       
                     
                   )}

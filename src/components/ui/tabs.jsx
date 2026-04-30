@@ -8,28 +8,28 @@ import { cn } from "./utils";
 function Tabs({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function TabsList({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function TabsTrigger({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function TabsContent({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 

@@ -9,8 +9,8 @@ import { toggleVariants } from "./toggle";
 
 const ToggleGroupContext = React.createContext
 >({
-  size: "default",
-  variant: "default",
+  size,
+  variant,
 });
 
 function ToggleGroup({
@@ -19,7 +19,7 @@ function ToggleGroup({
   size,
   children,
   ...props
-}: React.ComponentProps &
+}
   VariantProps) {
   return (
     
@@ -36,7 +36,7 @@ function ToggleGroupItem({
   variant,
   size,
   ...props
-}: React.ComponentProps &
+}
   VariantProps) {
   const context = React.useContext(ToggleGroupContext);
 

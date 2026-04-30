@@ -10,13 +10,13 @@ function InputOTP({
   className,
   containerClassName,
   ...props
-}: React.ComponentProps & {
-  containerClassName?: string;
+}
+  containerClassName?
 }) {
   return ();
 }
 
-function InputOTPGroup({ className, ...props }: React.ComponentProps) {
+function InputOTPGroup({ className, ...props }) {
   return ();
 }
 
@@ -24,8 +24,8 @@ function InputOTPSlot({
   index,
   className,
   ...props
-}: React.ComponentProps & {
-  index: number;
+}
+  index
 }) {
   const inputOTPContext = React.useContext(OTPInputContext);
   const { char, hasFakeCaret, isActive } = inputOTPContext?.slots[index] ?? {};
@@ -38,7 +38,7 @@ function InputOTPSlot({
   );
 }
 
-function InputOTPSeparator({ ...props }: React.ComponentProps) {
+function InputOTPSeparator({ ...props }) {
   return ();
 }
 

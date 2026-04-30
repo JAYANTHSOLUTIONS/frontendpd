@@ -2,7 +2,7 @@ import * from "react";
 
 import { cn } from "./utils";
 
-function Textarea({ className, ...props }: React.ComponentProps) {
+function Textarea({ className, ...props }) {
   return ();
 }
 

@@ -8,13 +8,13 @@ import { Input } from '../ui/input';
 import { api, AnalysisResult, TelematicsData, VehicleSummary } from '../../services/api';
 
 
-const toNumber = (value): number | null => {
+const toNumber = (value)=> {
   const n = Number(value);
-  return Number.isFinite(n) ? n : null;
+  return Number.isFinite(n) ? n 
 };
 
-const formatDate = (value?: string): string => {
-  if (!value) {
+const formatDate = (value?)=> {
+  if (value) {
     return 'Not available';
   }
   const parsed = new Date(value);
@@ -24,19 +24,19 @@ const formatDate = (value?: string): string => {
   return parsed.toLocaleDateString();
 };
 
-const proposedScheduleDate = (analysis: AnalysisResult | null): string => {
+const proposedScheduleDate = (analysis)=> {
   if (analysis?.scheduled_date) {
     return formatDate(analysis.scheduled_date);
   }
 
   const score = toNumber(analysis?.risk_score) ?? 50;
   const date = new Date();
-  const days = score >= 85 ? 1 : score >= 70 ? 3 : score >= 50 ? 7 : 14;
+  const days = score >= 85 ? 1 >= 70 ? 3 >= 50 ? 7 
   date.setDate(date.getDate() + days);
   return date.toLocaleDateString();
 };
 
-const inferRootCause = (analysis: AnalysisResult | null, telematics: TelematicsData | null): string => {
+const inferRootCause = (analysis, telematics)=> {
   const diagnosis = String(analysis?.diagnosis || '').toLowerCase();
 
   if (diagnosis.includes('oil') || (toNumber(telematics?.oil_pressure_psi) ?? 99)  106) {
@@ -49,9 +49,9 @@ const inferRootCause = (analysis: AnalysisResult | null, telematics: TelematicsD
   return 'Combined telemetry and diagnosis indicate anomalous behavior requiring proactive workshop inspection.';
 };
 
-const formatDiagnosisSource = (value?: string): string => {
+const formatDiagnosisSource = (value?)=> {
   const raw = String(value || '').trim().toLowerCase().replace(/[_-]+/g, ' ');
-  if (!raw) {
+  if (raw) {
     return 'Source Pending';
   }
   return raw
@@ -60,7 +60,7 @@ const formatDiagnosisSource = (value?: string): string => {
     .join(' ');
 };
 
-export function DiagnosisAgent({ vehicleId }: DiagnosisAgentProps) {
+export function DiagnosisAgent({ vehicleId }) {
   const [fleet, setFleet] = useState([]);
   const [selectedVehicleId, setSelectedVehicleId] = useState(vehicleId);
   const [telematics, setTelematics] = useState(null);
@@ -73,7 +73,7 @@ export function DiagnosisAgent({ vehicleId }: DiagnosisAgentProps) {
   const detailsPanelRef = useRef(null);
 
   useEffect(() => {
-    if (vehicleId && vehicleId !== selectedVehicleId) {
+    if (vehicleId && vehicleId == selectedVehicleId) {
       setSelectedVehicleId(vehicleId);
     }
   }, [selectedVehicleId, vehicleId]);
@@ -85,13 +85,13 @@ export function DiagnosisAgent({ vehicleId }: DiagnosisAgentProps) {
       setIsFleetLoading(true);
       try {
         const rows = await api.getFleetStatus();
-        if (!mounted) {
+        if (mounted) {
           return;
         }
 
         setFleet(rows);
 
-        if (!selectedVehicleId && rows.length > 0) {
+        if (selectedVehicleId && rows.length > 0) {
           setSelectedVehicleId(rows[0].vin);
         }
       } finally {
@@ -109,7 +109,7 @@ export function DiagnosisAgent({ vehicleId }: DiagnosisAgentProps) {
   }, [vehicleId]);
 
   useEffect(() => {
-    if (!selectedVehicleId) {
+    if (selectedVehicleId) {
       setAnalysis(null);
       setTelematics(null);
       return;
@@ -120,21 +120,21 @@ export function DiagnosisAgent({ vehicleId }: DiagnosisAgentProps) {
   }, [analysisByVehicle, selectedVehicleId, telematicsByVehicle]);
 
   useEffect(() => {
-    if (!selectedVehicleId) {
+    if (selectedVehicleId) {
       return;
     }
 
     const panel = detailsPanelRef.current;
-    if (!panel) {
+    if (panel) {
       return;
     }
 
-    const isNarrowLayout = window.matchMedia('(max-width: 1023px)').matches;
-    if (!isNarrowLayout) {
+    const isNarrowLayout = window.matchMedia('(max-width)').matches;
+    if (isNarrowLayout) {
       return;
     }
 
-    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    panel.scrollIntoView({ behavior, block);
   }, [selectedVehicleId]);
 
   const rootCause = useMemo(() => inferRootCause(analysis, telematics), [analysis, telematics]);
@@ -144,14 +144,14 @@ export function DiagnosisAgent({ vehicleId }: DiagnosisAgentProps) {
   const diagnosisSource = useMemo(() => formatDiagnosisSource(analysis?.diagnosis_source), [analysis?.diagnosis_source]);
   const diagnosisGeneratedAt = useMemo(() => {
     const raw = telematics?.timestamp_utc;
-    if (!raw) {
+    if (raw) {
       return new Date().toLocaleString();
     }
     const parsed = new Date(raw);
-    return Number.isNaN(parsed.getTime()) ? raw : parsed.toLocaleString();
+    return Number.isNaN(parsed.getTime()) ? raw );
   }, [telematics?.timestamp_utc]);
   const issueList = useMemo(
-    () => (analysis?.detected_issues && analysis.detected_issues.length > 0 ? analysis.detected_issues.slice(0, 6) : ['No explicit issue extracted yet.']),
+    () => (analysis?.detected_issues && analysis.detected_issues.length > 0 ? analysis.detected_issues.slice(0, 6) ),
     [analysis?.detected_issues],
   );
   const selectedVehicle = useMemo(
@@ -160,7 +160,7 @@ export function DiagnosisAgent({ vehicleId }: DiagnosisAgentProps) {
   );
 
   const runDiagnosis = async () => {
-    if (!selectedVehicleId) {
+    if (selectedVehicleId) {
       return;
     }
 
@@ -172,11 +172,11 @@ export function DiagnosisAgent({ vehicleId }: DiagnosisAgentProps) {
       setAnalysis(prediction);
       setTelematicsByVehicle((previous) => ({
         ...previous,
-        [selectedVehicleId]: telemetry,
+        [selectedVehicleId],
       }));
       setAnalysisByVehicle((previous) => ({
         ...previous,
-        [selectedVehicleId]: prediction,
+        [selectedVehicleId],
       }));
     } finally {
       setIsLoading(false);
@@ -184,7 +184,7 @@ export function DiagnosisAgent({ vehicleId }: DiagnosisAgentProps) {
   };
 
   useEffect(() => {
-    if (!selectedVehicleId || analysisByVehicle[selectedVehicleId] !== undefined || isLoading) {
+    if (selectedVehicleId || analysisByVehicle[selectedVehicleId] == undefined || isLoading) {
       return;
     }
 
@@ -193,7 +193,7 @@ export function DiagnosisAgent({ vehicleId }: DiagnosisAgentProps) {
 
   const filteredFleet = useMemo(() => {
     const term = searchQuery.trim().toLowerCase();
-    if (!term) {
+    if (term) {
       return fleet;
     }
 
@@ -206,16 +206,16 @@ export function DiagnosisAgent({ vehicleId }: DiagnosisAgentProps) {
   }, [fleet, searchQuery]);
 
   const handleDownload = () => {
-    if (!selectedVehicleId) {
+    if (selectedVehicleId) {
       return;
     }
 
     const markdown = [
       '# Diagnosis Agent Report',
-      `Vehicle: ${selectedVehicleId}`,
-      `Generated: ${new Date().toISOString()}`,
-      `Risk: ${riskLevel} (${riskScore}/100)`,
-      `Proposed Schedule Date: ${scheduleDate}`,
+      `Vehicle,
+      `Generated).toISOString()}`,
+      `Risk)`,
+      `Proposed Schedule Date,
       '',
       '## Why Alert Was Created',
       rootCause,
@@ -229,7 +229,7 @@ export function DiagnosisAgent({ vehicleId }: DiagnosisAgentProps) {
       '```',
     ].join('\n');
 
-    const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
+    const blob = new Blob([markdown], { type=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -249,8 +249,8 @@ export function DiagnosisAgent({ vehicleId }: DiagnosisAgentProps) {
           Select any vehicle card below to generate and review full diagnosis
         
         
-           void runDiagnosis()} disabled={!selectedVehicleId || isLoading}>
-             {isLoading ? 'Running Diagnosis...' : 'Analyze Selected Vehicle'}
+           void runDiagnosis()} disabled={selectedVehicleId || isLoading}>
+             {isLoading ? 'Running Diagnosis...' 
           
           
              Download Full Report
@@ -274,7 +274,7 @@ export function DiagnosisAgent({ vehicleId }: DiagnosisAgentProps) {
 
             {isFleetLoading && Loading fleet vehicles...}
 
-            {!isFleetLoading && filteredFleet.length === 0 && (
+            {isFleetLoading && filteredFleet.length === 0 && (
               No vehicles available for diagnosis.
             )}
 
@@ -290,7 +290,7 @@ export function DiagnosisAgent({ vehicleId }: DiagnosisAgentProps) {
                   className={`w-full rounded-xl border p-3 text-left transition-all ${
                     isSelected
                       ? 'border-blue-300 bg-blue-50 shadow-sm'
-                      : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
+                      
                   }`}
                 >
                   
@@ -313,7 +313,7 @@ export function DiagnosisAgent({ vehicleId }: DiagnosisAgentProps) {
           
             
               
-                {selectedVehicleId ? `Vehicle ${selectedVehicleId}` : 'Select a vehicle to start diagnosis'}
+                {selectedVehicleId ? `Vehicle ${selectedVehicleId}` 
               
               
                 Risk {riskLevel}
@@ -322,20 +322,20 @@ export function DiagnosisAgent({ vehicleId }: DiagnosisAgentProps) {
             
           
           
-            {!selectedVehicleId && (
+            {selectedVehicleId && (
               Select any vehicle from the left panel and click Analyze Selected Vehicle.
             )}
 
             {selectedVehicle && (
               
                 
-                  Model: {selectedVehicle.model || 'Unknown'}
+                  Model
                 
                 
-                  Predicted Failure: {selectedVehicle.predictedFailure || 'N/A'}
+                  Predicted Failure
                 
                 
-                  Action: {selectedVehicle.action || 'Monitoring'}
+                  Action
                 
               
             )}
@@ -352,7 +352,7 @@ export function DiagnosisAgent({ vehicleId }: DiagnosisAgentProps) {
                   
                     
                   
-                  {riskScore >= 75 ? 'Immediate service action required.' : riskScore >= 45 ? 'Schedule urgent preventive service.' : 'Continue monitoring and preventive service window.'}
+                  {riskScore >= 75 ? 'Immediate service action required.' >= 45 ? 'Schedule urgent preventive service.' 
                 
 
                 
@@ -413,7 +413,7 @@ export function DiagnosisAgent({ vehicleId }: DiagnosisAgentProps) {
                     
                     
                       Pipeline
-                      {analysis?.fallback_reason ? 'Fallback Active' : 'Primary Healthy'}
+                      {analysis?.fallback_reason ? 'Fallback Active' 
                     
                   
                 

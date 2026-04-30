@@ -9,13 +9,13 @@ import { cn } from "./utils";
 function ResizablePanelGroup({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function ResizablePanel({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
@@ -23,11 +23,11 @@ function ResizableHandle({
   withHandle,
   className,
   ...props
-}: React.ComponentProps & {
-  withHandle?: boolean;
+}
+  withHandle?
 }) {
   return (
-    div]:rotate-90",
+    div],
         className,
       )}
       {...props}

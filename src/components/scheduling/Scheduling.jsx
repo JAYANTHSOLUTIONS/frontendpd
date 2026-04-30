@@ -20,11 +20,11 @@ export function Scheduling() {
     const loadSummary = async () => {
       const [fleetRows, bookingRows, pendingRows] = await Promise.all([
         api.getFleetStatus(),
-        api.getServiceBookings({ limit: 1000 }),
+        api.getServiceBookings({ limit),
         api.getPendingRecommendations(user?.email).catch(() => []),
       ]);
 
-      if (!mounted) {
+      if (mounted) {
         return;
       }
 
@@ -51,32 +51,32 @@ export function Scheduling() {
 
     return [
       {
-        label: 'Pending Approvals',
-        value: `${pendingRecommendations.length}`,
-        detail: 'Recommendations waiting decision',
+        label,
+        value,
+        detail,
         icon,
-        tone: 'border-blue-200 bg-blue-50 text-blue-900',
+        tone,
       },
       {
-        label: "Today's Bookings",
-        value: `${todayBookings.length}`,
-        detail: 'Scheduled service slots today',
+        label,
+        value,
+        detail,
         icon,
-        tone: 'border-emerald-200 bg-emerald-50 text-emerald-900',
+        tone,
       },
       {
-        label: 'High Risk Fleet',
-        value: `${highRiskVehicles}`,
-        detail: 'Vehicles with risk score >= 70',
+        label,
+        value,
+        detail>= 70',
         icon,
-        tone: 'border-rose-200 bg-rose-50 text-rose-900',
+        tone,
       },
       {
-        label: 'Total Active Fleet',
-        value: `${fleet.length}`,
-        detail: 'Vehicles connected to scheduler',
+        label,
+        value,
+        detail,
         icon,
-        tone: 'border-amber-200 bg-amber-50 text-amber-900',
+        tone,
       },
     ];
   }, [bookings, fleet, pendingRecommendations.length]);

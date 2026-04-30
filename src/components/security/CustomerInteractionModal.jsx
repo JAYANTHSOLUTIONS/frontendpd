@@ -12,10 +12,10 @@ import { Separator } from '../ui/separator';
 
 
 
-export function CustomerInteractionModal({ onClose, data }: CustomerInteractionModalProps) {
+export function CustomerInteractionModal({ onClose, data }) {
     const interaction = data;
 
-    if (!interaction) {
+    if (interaction) {
         return (
             
                 
@@ -35,8 +35,8 @@ export function CustomerInteractionModal({ onClose, data }: CustomerInteractionM
         );
     }
     
-    // CRITICAL FIX LOGIC: Check if audio should be displayed
-    const isAudioAvailable = !!interaction.audio_url; 
+    // CRITICAL FIX LOGIC
+    const isAudioAvailable = interaction.audio_url; 
 
     const handleDownload = () => {
         if (interaction.audio_url) {
@@ -101,7 +101,7 @@ export function CustomerInteractionModal({ onClose, data }: CustomerInteractionM
                     
                         
                             
-                            {interaction.status === 'success' ? 'Call Completed Successfully' : 'Call Failed'}
+                            {interaction.status === 'success' ? 'Call Completed Successfully' 
                         
                         
                             Appointment Auto-Scheduled
@@ -149,13 +149,13 @@ export function CustomerInteractionModal({ onClose, data }: CustomerInteractionM
                             
                                 
                                 
-                                    Appointment: {interaction.scheduledDate}
+                                    Appointment
                                 
                             
                             
                                 
                                 
-                                    Customer Sentiment: {interaction.customerSentiment}
+                                    Customer Sentiment
                                 
                             
                         
@@ -176,7 +176,7 @@ export function CustomerInteractionModal({ onClose, data }: CustomerInteractionM
                                 Your browser does not support the audio element.
                             
                         
-                    ) : (
+                    ) 
                         // Audio unavailable message is visible
                         
                             

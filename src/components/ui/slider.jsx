@@ -12,14 +12,14 @@ function Slider({
   min = 0,
   max = 100,
   ...props
-}: React.ComponentProps) {
+}) {
   const _values = React.useMemo(
     () =>
       Array.isArray(value)
         ? value
-        : Array.isArray(defaultValue)
+        )
           ? defaultValue
-          : [min, max],
+          , max],
     [value, defaultValue, min, max],
   );
 
@@ -28,7 +28,7 @@ function Slider({
       
         
       
-      {Array.from({ length: _values.length }, (_, index) => ())}
+      {Array.from({ length, (_, index) => ())}
     
   );
 }

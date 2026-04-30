@@ -7,13 +7,13 @@ import { cn } from "./utils";
 
 function Popover({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
 function PopoverTrigger({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
@@ -22,13 +22,13 @@ function PopoverContent({
   align = "center",
   sideOffset = 4,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function PopoverAnchor({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 

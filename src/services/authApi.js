@@ -2,7 +2,7 @@ import { AUTH_BASE_URL, AUTH_BASE_URL_CANDIDATES } from './config';
 
 
 
-const resolveErrorMessage = async (response, fallback): Promise => {
+const resolveErrorMessage = async (response, fallback)=> {
   try {
     const payload = await response.json();
     if (typeof payload?.message === 'string' && payload.message.trim()) {
@@ -18,11 +18,11 @@ const resolveErrorMessage = async (response, fallback): Promise => {
 };
 
 const requestWithAuthBaseFallback = async (
-  executor: (authBaseUrl) => Promise,
+  executor) => Promise,
   fallbackMessage,
-): Promise => {
+)=> {
   let lastError = null;
-  const candidates = AUTH_BASE_URL_CANDIDATES.length > 0 ? AUTH_BASE_URL_CANDIDATES : [AUTH_BASE_URL];
+  const candidates = AUTH_BASE_URL_CANDIDATES.length > 0 ? AUTH_BASE_URL_CANDIDATES 
 
   for (const candidate of candidates) {
     try {
@@ -39,65 +39,65 @@ const requestWithAuthBaseFallback = async (
 };
 
 export const authApi = {
-  login: async (email, password): Promise =>
+  login, password)=>
     requestWithAuthBaseFallback(async (authBaseUrl) => {
       const response = await fetch(`${authBaseUrl}/auth/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        method,
+        headers,
+        body, password }),
       });
 
-      if (!response.ok) {
+      if (response.ok) {
         throw new Error(await resolveErrorMessage(response, 'Invalid email or password'));
       }
 
       return (await response.json());
     }, 'Login failed'),
 
-  register: async (payload: {
-    fullName: string;
-    email: string;
-    password: string;
-    role: string;
-    location: string;
-    plant: string;
-  }): Promise =>
+  register
+    fullName
+    email
+    password
+    role
+    location
+    plant
+  })=>
     requestWithAuthBaseFallback(async (authBaseUrl) => {
       const response = await fetch(`${authBaseUrl}/auth/register`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        method,
+        headers,
+        body),
       });
 
-      if (!response.ok) {
+      if (response.ok) {
         throw new Error(await resolveErrorMessage(response, 'Registration failed'));
       }
 
       return (await response.json());
     }, 'Registration failed'),
 
-  googleLogin: async (token): Promise =>
+  googleLogin)=>
     requestWithAuthBaseFallback(async (authBaseUrl) => {
       const response = await fetch(`${authBaseUrl}/auth/google`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token }),
+        method,
+        headers,
+        body),
       });
 
-      if (!response.ok) {
+      if (response.ok) {
         throw new Error(await resolveErrorMessage(response, 'Google authentication failed'));
       }
 
       return (await response.json());
     }, 'Google authentication failed'),
 
-  getCurrentUser: async (token): Promise =>
+  getCurrentUser)=>
     requestWithAuthBaseFallback(async (authBaseUrl) => {
       const response = await fetch(`${authBaseUrl}/users/me`, {
-        headers: { Authorization: `Bearer ${token}` },
+        headers,
       });
 
-      if (!response.ok) {
+      if (response.ok) {
         throw new Error(await resolveErrorMessage(response, 'Session expired. Please login again.'));
       }
 

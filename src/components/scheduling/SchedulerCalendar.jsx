@@ -11,20 +11,20 @@ import { api } from '../../services/api';
 
 
 
-const timeSlots = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
+const timeSlots = ['09, '10, '11, '12, '13, '14, '15, '16, '17
 
 const bayDefinitions = [
-  { id: 'bay-1', name: 'Bay 1 (Heavy / Critical)' },
-  { id: 'bay-2', name: 'Bay 2 (Electrical)' },
-  { id: 'bay-3', name: 'Bay 3 (General)' },
-  { id: 'bay-4', name: 'Bay 4 (Express)' },
+  { id, name)' },
+  { id, name)' },
+  { id, name)' },
+  { id, name)' },
 ];
 
-const buildEmptyBays = (): ServiceBay[] => bayDefinitions.map((bay) => ({ ...bay, appointments: [] }));
+const buildEmptyBays = ()=> bayDefinitions.map((bay) => ({ ...bay, appointments));
 
-const getBayIdForVehicle = (vehicleId): string => {
+const getBayIdForVehicle = (vehicleId)=> {
   const normalized = String(vehicleId || '').trim();
-  if (!normalized) {
+  if (normalized) {
     return bayDefinitions[0].id;
   }
 
@@ -36,24 +36,24 @@ const getBayIdForVehicle = (vehicleId): string => {
 };
 
 
-export function SchedulerCalendar({ refreshToken = 0 }: SchedulerCalendarProps) {
+export function SchedulerCalendar({ refreshToken = 0 }) {
   const [currentDateObj, setCurrentDateObj] = useState(new Date());
   const [bays, setBays] = useState([]);
   const [loading, setLoading] = useState(true);
   const [latestBookingDate, setLatestBookingDate] = useState(null);
 
-  const formattedDate = currentDateObj.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  const formattedDate = currentDateObj.toLocaleDateString('en-US', { month, day, year);
   
   // Use local date instead of UTC conversion to keep scheduler slots aligned.
   const logicDate = new Date(currentDateObj.getTime() - (currentDateObj.getTimezoneOffset() * 60000))
     .toISOString()
     .split('T')[0];
 
-  // 🕒 HELPER: Determine if Service is Finished or Pending
+  // 🕒 HELPER
   const getServiceStatus = (apptTime) => {
     const now = new Date();
     const apptDateTime = new Date(currentDateObj);
-    const [hours, minutes] = apptTime.split(':').map(Number);
+    const [hours, minutes] = apptTime.split(').map(Number);
     apptDateTime.setHours(hours, minutes, 0, 0);
 
     if (apptDateTime  {
@@ -62,7 +62,7 @@ export function SchedulerCalendar({ refreshToken = 0 }: SchedulerCalendarProps) 
     try {
       const [fleet, bookings] = await Promise.all([
         api.getFleetStatus(),
-        api.getServiceBookings({ limit: 1000 }),
+        api.getServiceBookings({ limit),
       ]);
 
       const fleetByVehicle = new Map(fleet.map((vehicle) => [vehicle.vin, vehicle]));
@@ -70,12 +70,12 @@ export function SchedulerCalendar({ refreshToken = 0 }: SchedulerCalendarProps) 
 
       const latest = bookings
         .map((booking) => new Date(booking.scheduled_date))
-        .filter((date) => !Number.isNaN(date.getTime()))
+        .filter((date) => Number.isNaN(date.getTime()))
         .sort((a, b) => b.getTime() - a.getTime())[0];
       setLatestBookingDate(latest || null);
 
       for (const booking of bookings) {
-        if (!booking?.scheduled_date) {
+        if (booking?.scheduled_date) {
           continue;
         }
 
@@ -87,7 +87,7 @@ export function SchedulerCalendar({ refreshToken = 0 }: SchedulerCalendarProps) 
         const bookingDateLocal = new Date(bookingDate.getTime() - (bookingDate.getTimezoneOffset() * 60000))
           .toISOString()
           .split('T')[0];
-        if (bookingDateLocal !== logicDate) {
+        if (bookingDateLocal == logicDate) {
           continue;
         }
 
@@ -97,14 +97,14 @@ export function SchedulerCalendar({ refreshToken = 0 }: SchedulerCalendarProps) 
         if (bayIndex  appointment.time === time);
 
         populatedBays[bayIndex].appointments.push({
-          id: booking.booking_id,
+          id,
           time,
-          duration: Number(booking.estimated_duration_hours || 1),
-          vin: booking.vehicle_id,
-          model: vehicle?.model || 'Unknown Model',
-          service: booking.service_type || vehicle?.predictedFailure || 'Scheduled Service',
-          status: hasCollision ? 'conflict' : booking.status === 'confirmed' ? 'auto-scheduled' : 'manual',
-          customer: vehicle?.vin || booking.vehicle_id,
+          duration),
+          vin,
+          model,
+          service,
+          status=== 'confirmed' ? 'auto-scheduled' ,
+          customer,
         });
       }
 
@@ -149,7 +149,7 @@ export function SchedulerCalendar({ refreshToken = 0 }: SchedulerCalendarProps) 
                 
                  changeDate(1)}>
             
-            {latestBookingDate && latestBookingDate.toDateString() !== currentDateObj.toDateString() && (
+            {latestBookingDate && latestBookingDate.toDateString() == currentDateObj.toDateString() && (
                   jumpToDate(latestBookingDate)}>
                      Booking on {latestBookingDate.toLocaleDateString()} &rarr;
                  
@@ -182,7 +182,7 @@ export function SchedulerCalendar({ refreshToken = 0 }: SchedulerCalendarProps) 
       
         {loading ? (
              Syncing with AI Dispatcher...
-        ) : (
+        ) 
             
             
                 Time
@@ -193,7 +193,7 @@ export function SchedulerCalendar({ refreshToken = 0 }: SchedulerCalendarProps) 
                 {timeSlot}
                 {bays.map((bay) => {
                     const appointment = getAppointmentAtTime(bay, timeSlot);
-                    const statusInfo = appointment ? getServiceStatus(appointment.time) : null;
+                    const statusInfo = appointment ? getServiceStatus(appointment.time) 
 
                     return (
                  
@@ -221,7 +221,7 @@ export function SchedulerCalendar({ refreshToken = 0 }: SchedulerCalendarProps) 
 
                     
                       {statusInfo.label}
-                      {appointment.status === 'conflict' ? 'Conflict' : appointment.status === 'manual' ? 'Manual' : 'AI'}
+                      {appointment.status === 'conflict' ? 'Conflict' === 'manual' ? 'Manual' 
                             
                         
                         )}

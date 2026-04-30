@@ -4,15 +4,15 @@ import { ChevronRight, MoreHorizontal } from "lucide-react@0.487.0";
 
 import { cn } from "./utils";
 
-function Breadcrumb({ ...props }: React.ComponentProps) {
+function Breadcrumb({ ...props }) {
   return ;
 }
 
-function BreadcrumbList({ className, ...props }: React.ComponentProps) {
+function BreadcrumbList({ className, ...props }) {
   return ();
 }
 
-function BreadcrumbItem({ className, ...props }: React.ComponentProps) {
+function BreadcrumbItem({ className, ...props }) {
   return ();
 }
 
@@ -20,15 +20,15 @@ function BreadcrumbLink({
   asChild,
   className,
   ...props
-}: React.ComponentProps & {
-  asChild?: boolean;
+}
+  asChild?
 }) {
-  const Comp = asChild ? Slot : "a";
+  const Comp = asChild ? Slot 
 
   return ();
 }
 
-function BreadcrumbPage({ className, ...props }: React.ComponentProps) {
+function BreadcrumbPage({ className, ...props }) {
   return ();
 }
 
@@ -36,9 +36,9 @@ function BreadcrumbSeparator({
   children,
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return (
-    svg]:size-3.5", className)}
+    svg], className)}
       {...props}
     >
       {children ?? }
@@ -49,7 +49,7 @@ function BreadcrumbSeparator({
 function BreadcrumbEllipsis({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return (
     
       

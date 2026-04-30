@@ -3,14 +3,14 @@ import { Badge } from '../ui/badge';
 import { AlertTriangle } from 'lucide-react';
 
 const defectZones = [
-  { id: 'engine', x: 35, y: 30, severity: 'high', count: 45, label: 'Engine Bay', description: 'Vibration sensor anomalies' },
-  { id: 'transmission', x: 45, y: 50, severity: 'critical', count: 78, label: 'Transmission', description: 'Clutch plate wear' },
-  { id: 'suspension-fl', x: 25, y: 70, severity: 'medium', count: 23, label: 'Front Left Suspension', description: 'Bushing degradation' },
-  { id: 'suspension-fr', x: 55, y: 70, severity: 'medium', count: 21, label: 'Front Right Suspension', description: 'Bushing degradation' },
-  { id: 'battery', x: 20, y: 35, severity: 'high', count: 52, label: 'Battery', description: 'Voltage fluctuations' },
-  { id: 'coolant', x: 40, y: 25, severity: 'medium', count: 34, label: 'Coolant System', description: 'Temperature spikes' },
-  { id: 'brakes-front', x: 40, y: 75, severity: 'low', count: 15, label: 'Front Brakes', description: 'Pad wear' },
-  { id: 'fuel-pump', x: 50, y: 55, severity: 'high', count: 67, label: 'Fuel Pump', description: 'Premature wear (Tier-2 cities)' },
+  { id, x, y, severity, count, label, description,
+  { id, x, y, severity, count, label, description,
+  { id, x, y, severity, count, label, description,
+  { id, x, y, severity, count, label, description,
+  { id, x, y, severity, count, label, description,
+  { id, x, y, severity, count, label, description,
+  { id, x, y, severity, count, label, description,
+  { id, x, y, severity, count, label, description)' },
 ];
 
 export function DefectHeatmap() {
@@ -25,7 +25,7 @@ export function DefectHeatmap() {
             
           
           
-            Last Updated: Dec 12, 2025
+            Last Updated, 2025
           
         
       
@@ -67,9 +67,7 @@ export function DefectHeatmap() {
                     {zone.label}
                     {zone.description}
                     
-                      Occurrences:
-                      
-                        {zone.count}
+                      Occurrences
                       
                     
                   

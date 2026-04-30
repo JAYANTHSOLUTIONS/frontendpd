@@ -8,14 +8,14 @@ import { cn } from "./utils";
 
 function Accordion({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
 function AccordionItem({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
@@ -23,10 +23,10 @@ function AccordionTrigger({
   className,
   children,
   ...props
-}: React.ComponentProps) {
+}) {
   return (
     
-      svg]:rotate-180",
+      svg],
           className,
         )}
         {...props}
@@ -42,7 +42,7 @@ function AccordionContent({
   className,
   children,
   ...props
-}: React.ComponentProps) {
+}) {
   return (
     
       {children}

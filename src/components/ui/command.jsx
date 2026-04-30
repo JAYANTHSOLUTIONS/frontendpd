@@ -16,7 +16,7 @@ import {
 function Command({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
@@ -25,9 +25,9 @@ function CommandDialog({
   description = "Search for a command to run...",
   children,
   ...props
-}: React.ComponentProps & {
-  title?: string;
-  description?: string;
+}
+  title?
+  description?
 }) {
   return (
     
@@ -47,48 +47,48 @@ function CommandDialog({
 function CommandInput({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function CommandList({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function CommandEmpty({
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function CommandGroup({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function CommandSeparator({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function CommandItem({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function CommandShortcut({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 

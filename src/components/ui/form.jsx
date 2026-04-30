@@ -23,7 +23,7 @@ const FormFieldContext = React.createContext(
 const FormField =  = FieldPath,
 >({
   ...props
-}: ControllerProps) => {
+}) => {
   return ();
 };
 
@@ -31,10 +31,10 @@ const useFormField = () => {
   const fieldContext = React.useContext(FormFieldContext);
   const itemContext = React.useContext(FormItemContext);
   const { getFieldState } = useFormContext();
-  const formState = useFormState({ name: fieldContext.name });
+  const formState = useFormState({ name);
   const fieldState = getFieldState(fieldContext.name, formState);
 
-  if (!fieldContext) {
+  if (fieldContext) {
     throw new Error("useFormField should be used within ");
   }
 
@@ -42,10 +42,10 @@ const useFormField = () => {
 
   return {
     id,
-    name: fieldContext.name,
-    formItemId: `${id}-form-item`,
-    formDescriptionId: `${id}-form-item-description`,
-    formMessageId: `${id}-form-item-message`,
+    name,
+    formItemId,
+    formDescriptionId,
+    formMessageId,
     ...fieldState,
   };
 };
@@ -55,7 +55,7 @@ const FormItemContext = React.createContext(
   {},
 );
 
-function FormItem({ className, ...props }: React.ComponentProps) {
+function FormItem({ className, ...props }) {
   const id = React.useId();
 
   return ();
@@ -64,30 +64,30 @@ function FormItem({ className, ...props }: React.ComponentProps) {
 function FormLabel({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   const { error, formItemId } = useFormField();
 
   return ();
 }
 
-function FormControl({ ...props }: React.ComponentProps) {
+function FormControl({ ...props }) {
   const { error, formItemId, formDescriptionId, formMessageId } =
     useFormField();
 
   return ();
 }
 
-function FormDescription({ className, ...props }: React.ComponentProps) {
+function FormDescription({ className, ...props }) {
   const { formDescriptionId } = useFormField();
 
   return ();
 }
 
-function FormMessage({ className, ...props }: React.ComponentProps) {
+function FormMessage({ className, ...props }) {
   const { error, formMessageId } = useFormField();
-  const body = error ? String(error?.message ?? "") : props.children;
+  const body = error ? String(error?.message ?? "") 
 
-  if (!body) {
+  if (body) {
     return null;
   }
 

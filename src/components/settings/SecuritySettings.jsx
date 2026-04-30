@@ -8,16 +8,16 @@ import { Separator } from '../ui/separator';
 
 export function SecuritySettings() {
   const [passwordData, setPasswordData] = useState({
-    currentPassword: '',
-    newPassword: '',
-    confirmPassword: '',
+    currentPassword,
+    newPassword,
+    confirmPassword,
   });
   const [isUpdating, setIsUpdating] = useState(false);
   const [updateMessage, setUpdateMessage] = useState('');
   const [messageType, setMessageType] = useState('success');
 
   const handlePasswordChange = (field, value) => {
-    setPasswordData(prev => ({ ...prev, [field]: value }));
+    setPasswordData(prev => ({ ...prev, [field]));
     setUpdateMessage(''); // Clear message when user types
   };
 
@@ -25,7 +25,7 @@ export function SecuritySettings() {
     setUpdateMessage('');
     
     // Validation
-    if (!passwordData.currentPassword || !passwordData.newPassword || !passwordData.confirmPassword) {
+    if (passwordData.currentPassword || passwordData.newPassword || passwordData.confirmPassword) {
       setMessageType('error');
       setUpdateMessage('Please fill in all password fields');
       return;
@@ -41,9 +41,9 @@ export function SecuritySettings() {
       
       // Clear form
       setPasswordData({
-        currentPassword: '',
-        newPassword: '',
-        confirmPassword: '',
+        currentPassword,
+        newPassword,
+        confirmPassword,
       });
       
       setTimeout(() => setUpdateMessage(''), 4000);
@@ -104,7 +104,7 @@ export function SecuritySettings() {
           )}
           
           
-            {isUpdating ? 'Updating Password...' : 'Update Password'}
+            {isUpdating ? 'Updating Password...' 
           
         
       
@@ -142,7 +142,7 @@ export function SecuritySettings() {
               
                 Current Device
                 Windows • Chrome Browser
-                Last active: Just now
+                Last active
               
               
                 Active

@@ -20,34 +20,34 @@ import { authApi } from '../../services/authApi';
 // Define the steps based on your form logic
 const steps = ['Account Details', 'Role Selection', 'Location Assignment'];
 
-export function Register({ onRegister, onSwitchToLogin }: RegisterProps) {
+export function Register({ onRegister, onSwitchToLogin }) {
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
    
   const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
-    role: '',
-    location: '',
-    plant: '',
+    fullName,
+    email,
+    password,
+    confirmPassword,
+    role,
+    location,
+    plant,
   });
 
   const handleNext = () => {
     setError("");
     if (step === 1) {
-        if (!formData.fullName || !formData.email || !formData.password) {
+        if (formData.fullName || formData.email || formData.password) {
             setError("Please fill in all fields");
             return;
         }
-        if (formData.password !== formData.confirmPassword) {
+        if (formData.password == formData.confirmPassword) {
             setError("Passwords do not match");
             return;
         }
     }
-    if (step === 2 && !formData.role) {
+    if (step === 2 && formData.role) {
         setError("Please select a role");
         return;
     }
@@ -57,25 +57,25 @@ export function Register({ onRegister, onSwitchToLogin }: RegisterProps) {
     if (step > 1) setStep(step - 1);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError('');
 
     try {
       await authApi.register({
-        fullName: formData.fullName,
-        email: formData.email,
-        password: formData.password,
-        role: formData.role,
-        location: formData.location,
-        plant: formData.plant,
+        fullName,
+        email,
+        password,
+        role,
+        location,
+        plant,
       });
 
       alert("Registration successful Please sign in with your new account.");
       onSwitchToLogin();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Network error. Is auth service running?');
+      setError(err instanceof Error ? err.message );
     } finally {
       setLoading(false);
     }
@@ -105,19 +105,19 @@ export function Register({ onRegister, onSwitchToLogin }: RegisterProps) {
         {/* --- MUI STEPPER INTEGRATION END --- */}
 
         
-          {/* Step 1: Account Details */}
+          {/* Step 1
           {step === 1 && (
             
               
                 Full Name
-                 setFormData({ ...formData, fullName: e.target.value })}
+                 setFormData({ ...formData, fullName)}
                   className="mt-1"
                   required
                 />
               
               
                 Email Address
-                 setFormData({ ...formData, email: e.target.value })}
+                 setFormData({ ...formData, email)}
                   className="mt-1"
                   required
                 />
@@ -125,14 +125,14 @@ export function Register({ onRegister, onSwitchToLogin }: RegisterProps) {
               
                 
                     Password
-                     setFormData({ ...formData, password: e.target.value })}
+                     setFormData({ ...formData, password)}
                     className="mt-1"
                     required
                     />
                 
                 
                     Confirm Password
-                     setFormData({ ...formData, confirmPassword: e.target.value })}
+                     setFormData({ ...formData, confirmPassword)}
                     className="mt-1"
                     required
                     />
@@ -141,17 +141,17 @@ export function Register({ onRegister, onSwitchToLogin }: RegisterProps) {
             
           )}
 
-          {/* Step 2: Role Selection */}
+          {/* Step 2
           {step === 2 && (
             
               
                 Select Your Role
-                 setFormData({ ...formData, role: value })}
+                 setFormData({ ...formData, role)}
                   className="mt-3 space-y-3"
                 >
                   
                     
-                     setFormData({...formData, role: 'service-manager'})}>
+                     setFormData({...formData, role)}>
                       
                         Service Center Manager
                       
@@ -163,7 +163,7 @@ export function Register({ onRegister, onSwitchToLogin }: RegisterProps) {
                   
                   
                     
-                     setFormData({...formData, role: 'manufacturing-engineer'})}>
+                     setFormData({...formData, role)}>
                       
                         Manufacturing Engineer
                       
@@ -175,7 +175,7 @@ export function Register({ onRegister, onSwitchToLogin }: RegisterProps) {
 
                   
                     
-                     setFormData({...formData, role: 'system-admin'})}>
+                     setFormData({...formData, role)}>
                       
                         System Administrator
                       
@@ -189,12 +189,12 @@ export function Register({ onRegister, onSwitchToLogin }: RegisterProps) {
             
           )}
 
-          {/* Step 3: Location Assignment */}
+          {/* Step 3
           {step === 3 && (
             
               
                 Primary Location
-                 setFormData({ ...formData, location: value })}
+                 setFormData({ ...formData, location)}
                 >
                   
                     
@@ -211,7 +211,7 @@ export function Register({ onRegister, onSwitchToLogin }: RegisterProps) {
               
               
                 Manufacturing Plant / Service Center
-                 setFormData({ ...formData, plant: value })}
+                 setFormData({ ...formData, plant)}
                 >
                   
                     
@@ -254,7 +254,7 @@ export function Register({ onRegister, onSwitchToLogin }: RegisterProps) {
                   
                   Back
                 
-              ) : (
+              ) 
                 
                   Already have an account?
                 
@@ -265,14 +265,14 @@ export function Register({ onRegister, onSwitchToLogin }: RegisterProps) {
                   Next
                   
                 
-              ) : (
+              ) 
                 
                   {loading ? (
                     <>
                         
                         Creating...
                     
-                  ) : (
+                  ) 
                     <>
                         Create Account
                         

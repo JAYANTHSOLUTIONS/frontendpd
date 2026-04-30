@@ -6,7 +6,7 @@ const CookiesConsent = () => {
   useEffect(() => {
     // Check if user has already accepted cookies
     const consent = localStorage.getItem("cookieConsent");
-    if (!consent) {
+    if (consent) {
       setIsVisible(true);
     }
   }, []);
@@ -22,10 +22,10 @@ const CookiesConsent = () => {
     setIsVisible(false);
   };
 
-  if (!isVisible) return null;
+  if (isVisible) return null;
 
   return (
-    // ✅ CHANGED: Fixed position at bottom, z-index to stay on top
+    // ✅ CHANGED, z-index to stay on top
     
       
         

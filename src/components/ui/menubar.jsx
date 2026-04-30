@@ -9,38 +9,38 @@ import { cn } from "./utils";
 function Menubar({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function MenubarMenu({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
 function MenubarGroup({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
 function MenubarPortal({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
 function MenubarRadioGroup({
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function MenubarTrigger({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
@@ -50,7 +50,7 @@ function MenubarContent({
   alignOffset = -4,
   sideOffset = 8,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
@@ -59,9 +59,9 @@ function MenubarItem({
   inset,
   variant = "default",
   ...props
-}: React.ComponentProps & {
-  inset?: boolean;
-  variant?: "default" | "destructive";
+}
+  inset?
+  variant?
 }) {
   return ();
 }
@@ -71,7 +71,7 @@ function MenubarCheckboxItem({
   children,
   checked,
   ...props
-}: React.ComponentProps) {
+}) {
   return (
     
       
@@ -88,7 +88,7 @@ function MenubarRadioItem({
   className,
   children,
   ...props
-}: React.ComponentProps) {
+}) {
   return (
     
       
@@ -105,8 +105,8 @@ function MenubarLabel({
   className,
   inset,
   ...props
-}: React.ComponentProps & {
-  inset?: boolean;
+}
+  inset?
 }) {
   return ();
 }
@@ -114,20 +114,20 @@ function MenubarLabel({
 function MenubarSeparator({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function MenubarShortcut({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function MenubarSub({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
@@ -136,8 +136,8 @@ function MenubarSubTrigger({
   inset,
   children,
   ...props
-}: React.ComponentProps & {
-  inset?: boolean;
+}
+  inset?
 }) {
   return (
     
@@ -150,7 +150,7 @@ function MenubarSubTrigger({
 function MenubarSubContent({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 

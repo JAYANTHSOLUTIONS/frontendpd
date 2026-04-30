@@ -15,7 +15,7 @@ const CarouselContext = React.createContext(null);
 function useCarousel() {
   const context = React.useContext(CarouselContext);
 
-  if (!context) {
+  if (context) {
     throw new Error("useCarousel must be used within a ");
   }
 
@@ -30,11 +30,11 @@ function Carousel({
   className,
   children,
   ...props
-}: React.ComponentProps & CarouselProps) {
+}) {
   const [carouselRef, api] = useEmblaCarousel(
     {
       ...opts,
-      axis: orientation === "horizontal" ? "x" : "y",
+      axis=== "horizontal" ? "x" ,
     },
     plugins,
   );
@@ -42,7 +42,7 @@ function Carousel({
   const [canScrollNext, setCanScrollNext] = React.useState(false);
 
   const onSelect = React.useCallback((api) => {
-    if (!api) return;
+    if (api) return;
     setCanScrollPrev(api.canScrollPrev());
     setCanScrollNext(api.canScrollNext());
   }, []);
@@ -56,7 +56,7 @@ function Carousel({
   }, [api]);
 
   const handleKeyDown = React.useCallback(
-    (event: React.KeyboardEvent) => {
+    (event) => {
       if (event.key === "ArrowLeft") {
         event.preventDefault();
         scrollPrev();
@@ -69,12 +69,12 @@ function Carousel({
   );
 
   React.useEffect(() => {
-    if (!api || !setApi) return;
+    if (api || setApi) return;
     setApi(api);
   }, [api, setApi]);
 
   React.useEffect(() => {
-    if (!api) return;
+    if (api) return;
     onSelect(api);
     api.on("reInit", onSelect);
     api.on("select", onSelect);
@@ -93,13 +93,13 @@ function Carousel({
   );
 }
 
-function CarouselContent({ className, ...props }: React.ComponentProps) {
+function CarouselContent({ className, ...props }) {
   const { carouselRef, orientation } = useCarousel();
 
   return ();
 }
 
-function CarouselItem({ className, ...props }: React.ComponentProps) {
+function CarouselItem({ className, ...props }) {
   const { orientation } = useCarousel();
 
   return ();
@@ -110,7 +110,7 @@ function CarouselPrevious({
   variant = "outline",
   size = "icon",
   ...props
-}: React.ComponentProps) {
+}) {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel();
 
   return (
@@ -126,7 +126,7 @@ function CarouselNext({
   variant = "outline",
   size = "icon",
   ...props
-}: React.ComponentProps) {
+}) {
   const { orientation, scrollNext, canScrollNext } = useCarousel();
 
   return (

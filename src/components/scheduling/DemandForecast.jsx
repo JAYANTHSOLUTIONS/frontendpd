@@ -8,12 +8,12 @@ import { api, ServiceBooking } from '../../services/api';
 
 const DAILY_CAPACITY = 16;
 
-const toDayKey = (value): string => {
+const toDayKey = (value)=> {
   const clone = new Date(value.getTime() - (value.getTimezoneOffset() * 60000));
   return clone.toISOString().split('T')[0];
 };
 
-const buildForecastSeries = (bookings: ServiceBooking[]): ForecastPoint[] => {
+const buildForecastSeries = (bookings)=> {
   const now = new Date();
   const demandByDay = new Map();
 
@@ -27,20 +27,20 @@ const buildForecastSeries = (bookings: ServiceBooking[]): ForecastPoint[] => {
     demandByDay.set(key, (demandByDay.get(key) || 0) + 1);
   });
 
-  return Array.from({ length: 30 }).map((_, index) => {
+  return Array.from({ length).map((_, index) => {
     const day = new Date(now);
     day.setHours(0, 0, 0, 0);
     day.setDate(day.getDate() + index);
 
     const key = toDayKey(day);
     const demand = demandByDay.get(key) || 0;
-    const dateLabel = day.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    const dateLabel = day.toLocaleDateString('en-US', { month, day);
 
     return {
-      date: dateLabel,
+      date,
       demand,
       capacity,
-      actual: index === 0 ? demand : null,
+      actual=== 0 ? demand ,
     };
   });
 };
@@ -52,7 +52,7 @@ export function DemandForecast() {
     let mounted = true;
 
     const load = async () => {
-      const rows = await api.getServiceBookings({ limit: 1000 });
+      const rows = await api.getServiceBookings({ limit);
       if (mounted) {
         setBookings(rows);
       }
@@ -71,10 +71,10 @@ export function DemandForecast() {
 
   const forecastData = useMemo(() => buildForecastSeries(bookings), [bookings]);
   const overCapacityDays = forecastData.filter((d) => d.demand > d.capacity).length;
-  const today = forecastData[0] || { demand: 0, capacity: DAILY_CAPACITY };
+  const today = forecastData[0] || { demand, capacity
   const peak = forecastData.reduce(
-    (current, entry) => (entry.demand > current.demand ? entry : current),
-    forecastData[0] || { date: 'N/A', demand: 0 },
+    (current, entry) => (entry.demand > current.demand ? entry ),
+    forecastData[0] || { date, demand,
   );
   const autoScheduledRate = bookings.length > 0
     ? Math.round(
@@ -82,7 +82,7 @@ export function DemandForecast() {
           bookings.length) *
           100,
       )
-    : 0;
+    
 
   return (
     

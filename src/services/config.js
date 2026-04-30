@@ -1,27 +1,27 @@
-const DEFAULT_API_BASE_URL = "http://localhost:8000/api";
-const DEFAULT_AUTH_BASE_URL = "http://localhost:8080/api";
+const DEFAULT_API_BASE_URL = "http
+const DEFAULT_AUTH_BASE_URL = "http
 
-const sanitizeBaseUrl = (value): string => value.replace(/\/$/, "");
+const sanitizeBaseUrl = (value)=> value.replace(/\/$/, "");
 
-const ensureApiPath = (value): string => {
+const ensureApiPath = (value)=> {
   const cleaned = sanitizeBaseUrl(value.trim());
-  if (!cleaned) {
+  if (cleaned) {
     return DEFAULT_API_BASE_URL;
   }
 
   try {
     const url = new URL(cleaned);
     const normalizedPath = url.pathname.replace(/\/$/, "");
-    if (!normalizedPath || normalizedPath === "") {
+    if (normalizedPath || normalizedPath === "") {
       url.pathname = "/api";
     }
     return sanitizeBaseUrl(url.toString());
   } catch {
-    return cleaned.endsWith("/api") ? cleaned : `${cleaned}/api`;
+    return cleaned.endsWith("/api") ? cleaned 
   }
 };
 
-const deriveAlternateApiBase = (apiBaseUrl): string | null => {
+const deriveAlternateApiBase = (apiBaseUrl)=> {
   try {
     const url = new URL(apiBaseUrl);
     const normalizedPath = url.pathname.replace(/\/$/, "");
@@ -42,7 +42,7 @@ const deriveAlternateApiBase = (apiBaseUrl): string | null => {
   }
 };
 
-const resolveWsUrl = (apiBaseUrl): string => {
+const resolveWsUrl = (apiBaseUrl)=> {
   const explicitWsUrl =
     (import.meta.env.VITE_STREAM_WS_URL)?.trim() ||
     (import.meta.env.VITE_WS_URL)?.trim();
@@ -53,7 +53,7 @@ const resolveWsUrl = (apiBaseUrl): string => {
 
   try {
     const url = new URL(apiBaseUrl);
-    url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
+    url.protocol = url.protocol === "https
     url.pathname = `${url.pathname.replace(/\/$/, "")}/stream/ws`;
     url.search = "";
     url.hash = "";
@@ -70,10 +70,10 @@ export const API_BASE_URL = sanitizeBaseUrl(
 const API_BASE_URL_ALTERNATE = deriveAlternateApiBase(API_BASE_URL);
 
 export const API_BASE_URL_CANDIDATES = Array.from(
-  new Set([API_BASE_URL, API_BASE_URL_ALTERNATE].filter((entry): entry is string => Boolean(entry)))
+  new Set([API_BASE_URL, API_BASE_URL_ALTERNATE].filter((entry)=> Boolean(entry)))
 );
 
-const resolveWsCandidates = (apiBaseCandidates: string[]): string[] => {
+const resolveWsCandidates = (apiBaseCandidates)=> {
   const explicitWsUrl =
     (import.meta.env.VITE_STREAM_WS_URL)?.trim() ||
     (import.meta.env.VITE_WS_URL)?.trim();
@@ -98,5 +98,5 @@ export const AUTH_BASE_URL = sanitizeBaseUrl(
 const AUTH_BASE_URL_ALTERNATE = deriveAlternateApiBase(AUTH_BASE_URL);
 
 export const AUTH_BASE_URL_CANDIDATES = Array.from(
-  new Set([AUTH_BASE_URL, AUTH_BASE_URL_ALTERNATE].filter((entry): entry is string => Boolean(entry)))
+  new Set([AUTH_BASE_URL, AUTH_BASE_URL_ALTERNATE].filter((entry)=> Boolean(entry)))
 );

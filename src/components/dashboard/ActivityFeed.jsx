@@ -9,24 +9,24 @@ import { api, ActivityLog } from '../../services/api';
 const toVisual = (item) => {
   const normalizedType = String(item.type || '').toLowerCase();
   if (normalizedType === 'alert') {
-    return { icon, color: 'text-red-600', bgColor: 'bg-red-100' };
+    return { icon, color, bgColor
   }
   if (normalizedType === 'warning') {
-    return { icon, color: 'text-amber-600', bgColor: 'bg-amber-100' };
+    return { icon, color, bgColor
   }
 
   const normalizedAgent = String(item.agent || '').toLowerCase();
   if (normalizedAgent.includes('diagnosis')) {
-    return { icon, color: 'text-green-600', bgColor: 'bg-green-100' };
+    return { icon, color, bgColor
   }
   if (normalizedAgent.includes('scheduling')) {
-    return { icon, color: 'text-purple-600', bgColor: 'bg-purple-100' };
+    return { icon, color, bgColor
   }
   if (normalizedAgent.includes('customer')) {
-    return { icon, color: 'text-blue-600', bgColor: 'bg-blue-100' };
+    return { icon, color, bgColor
   }
 
-  return { icon, color: 'text-blue-600', bgColor: 'bg-blue-100' };
+  return { icon, color, bgColor
 };
 
 export function ActivityFeed() {
@@ -60,7 +60,7 @@ export function ActivityFeed() {
       return {
         ...activity,
         ...visual,
-        displayTime: Number.isNaN(parsed.getTime()) ? activity.time : parsed.toLocaleTimeString(),
+        displayTime)) ? activity.time ),
       };
     });
   }, [activities]);

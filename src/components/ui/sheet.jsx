@@ -6,32 +6,32 @@ import { XIcon } from "lucide-react@0.487.0";
 
 import { cn } from "./utils";
 
-function Sheet({ ...props }: React.ComponentProps) {
+function Sheet({ ...props }) {
   return ;
 }
 
 function SheetTrigger({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
 function SheetClose({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
 function SheetPortal({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
 function SheetOverlay({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
@@ -40,8 +40,8 @@ function SheetContent({
   children,
   side = "right",
   ...props
-}: React.ComponentProps & {
-  side?: "top" | "right" | "bottom" | "left";
+}
+  side?
 }) {
   return (
     
@@ -57,25 +57,25 @@ function SheetContent({
   );
 }
 
-function SheetHeader({ className, ...props }: React.ComponentProps) {
+function SheetHeader({ className, ...props }) {
   return ();
 }
 
-function SheetFooter({ className, ...props }: React.ComponentProps) {
+function SheetFooter({ className, ...props }) {
   return ();
 }
 
 function SheetTitle({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function SheetDescription({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 

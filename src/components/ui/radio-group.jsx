@@ -9,14 +9,14 @@ import { cn } from "./utils";
 function RadioGroup({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function RadioGroupItem({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 

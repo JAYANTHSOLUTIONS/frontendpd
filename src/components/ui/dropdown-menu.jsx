@@ -8,19 +8,19 @@ import { cn } from "./utils";
 
 function DropdownMenu({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
 function DropdownMenuPortal({
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function DropdownMenuTrigger({
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
@@ -28,13 +28,13 @@ function DropdownMenuContent({
   className,
   sideOffset = 4,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function DropdownMenuGroup({
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
@@ -43,9 +43,9 @@ function DropdownMenuItem({
   inset,
   variant = "default",
   ...props
-}: React.ComponentProps & {
-  inset?: boolean;
-  variant?: "default" | "destructive";
+}
+  inset?
+  variant?
 }) {
   return ();
 }
@@ -55,7 +55,7 @@ function DropdownMenuCheckboxItem({
   children,
   checked,
   ...props
-}: React.ComponentProps) {
+}) {
   return (
     
       
@@ -70,7 +70,7 @@ function DropdownMenuCheckboxItem({
 
 function DropdownMenuRadioGroup({
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
@@ -78,7 +78,7 @@ function DropdownMenuRadioItem({
   className,
   children,
   ...props
-}: React.ComponentProps) {
+}) {
   return (
     
       
@@ -95,8 +95,8 @@ function DropdownMenuLabel({
   className,
   inset,
   ...props
-}: React.ComponentProps & {
-  inset?: boolean;
+}
+  inset?
 }) {
   return ();
 }
@@ -104,20 +104,20 @@ function DropdownMenuLabel({
 function DropdownMenuSeparator({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function DropdownMenuShortcut({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function DropdownMenuSub({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
@@ -126,8 +126,8 @@ function DropdownMenuSubTrigger({
   inset,
   children,
   ...props
-}: React.ComponentProps & {
-  inset?: boolean;
+}
+  inset?
 }) {
   return (
     
@@ -140,7 +140,7 @@ function DropdownMenuSubTrigger({
 function DropdownMenuSubContent({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 

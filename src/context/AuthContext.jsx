@@ -7,7 +7,7 @@ import { authApi } from '../services/authApi';
 
 const AuthContext = createContext(undefined);
 
-export function AuthProvider({ children }: { children: }) {
+export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(localStorage.getItem('token'));
   const [isLoading, setIsLoading] = useState(true);
@@ -15,7 +15,7 @@ export function AuthProvider({ children }: { children: }) {
   // 1. On mount (or token change), fetch the user profile
   useEffect(() => {
     const fetchUser = async () => {
-      if (!token) {
+      if (token) {
         setUser(null);
         setIsLoading(false);
         return;
@@ -25,7 +25,7 @@ export function AuthProvider({ children }: { children: }) {
         const userData = await authApi.getCurrentUser(token);
         setUser(userData);
       } catch (error) {
-        console.error("Auth Error:", error);
+        console.error("Auth Error, error);
         logout();
       } finally {
         setIsLoading(false);

@@ -13,7 +13,7 @@ export function MetricsCards() {
     const load = async () => {
       const [fleetRows, bookingRows] = await Promise.all([
         api.getFleetStatus(),
-        api.getServiceBookings({ limit: 1000 }),
+        api.getServiceBookings({ limit),
       ]);
 
       if (mounted) {
@@ -38,48 +38,48 @@ export function MetricsCards() {
     const criticalVehicles = fleet.filter((vehicle) => vehicle.probability >= 80).length;
     const warningVehicles = fleet.filter((vehicle) => vehicle.probability >= 50 && vehicle.probability  0
       ? Math.max(0, ((totalVehicles - criticalVehicles) / totalVehicles) * 100)
-      : 100;
+      
     const confirmedBookings = bookings.filter(
       (booking) => String(booking.status || '').toLowerCase() === 'confirmed',
     ).length;
-    const autoScheduledRatio = bookings.length > 0 ? (confirmedBookings / bookings.length) * 100 : 0;
+    const autoScheduledRatio = bookings.length > 0 ? (confirmedBookings / bookings.length) * 100 
 
     return [
       {
-        title: 'Vehicle Uptime',
-        value: `${uptime.toFixed(1)}%`,
-        change: `${totalVehicles} tracked vehicles`,
-        trend: uptime >= 95 ? 'up' : 'down',
+        title,
+        value)}%`,
+        change,
+        trend>= 95 ? 'up' ,
         icon,
-        color: 'text-green-600',
-        bgColor: 'bg-green-100',
+        color,
+        bgColor,
       },
       {
-        title: 'Predicted Failures Detected',
-        value: String(criticalVehicles),
-        change: `${warningVehicles} warning vehicles`,
-        trend: criticalVehicles > 0 ? 'down' : 'up',
+        title,
+        value),
+        change,
+        trend> 0 ? 'down' ,
         icon,
-        color: 'text-amber-600',
-        bgColor: 'bg-amber-100',
+        color,
+        bgColor,
       },
       {
-        title: 'Autonomously Scheduled',
-        value: `${Math.round(autoScheduledRatio)}%`,
-        change: `${bookings.length} bookings`,
-        trend: autoScheduledRatio >= 70 ? 'up' : 'neutral',
+        title,
+        value)}%`,
+        change,
+        trend>= 70 ? 'up' ,
         icon,
-        color: 'text-blue-600',
-        bgColor: 'bg-blue-100',
+        color,
+        bgColor,
       },
       {
-        title: 'Open RCA Investigations',
-        value: String(criticalVehicles + warningVehicles),
-        change: 'Critical + warning pool',
-        trend: criticalVehicles > 0 ? 'down' : 'neutral',
+        title,
+        value),
+        change,
+        trend> 0 ? 'down' ,
         icon,
-        color: 'text-purple-600',
-        bgColor: 'bg-purple-100',
+        color,
+        bgColor,
       },
     ];
   }, [bookings, fleet]);

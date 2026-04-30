@@ -7,35 +7,35 @@ import { Bell, Mail, Smartphone, AlertCircle, Check } from 'lucide-react';
 
 const defaultNotificationSettings = [
   {
-    category: 'AI Agent Activity',
-    settings: [
-      { id: 'agent-anomaly', label: 'Security anomaly detected', description: 'Alert when UEBA detects unusual agent behavior', enabled: true },
-      { id: 'agent-action', label: 'Autonomous agent actions', description: 'Notify when agents schedule appointments or contact customers', enabled: true },
-      { id: 'agent-error', label: 'Agent errors and failures', description: 'Alert when agents encounter errors', enabled: true },
+    category,
+    settings
+      { id, label, description, enabled,
+      { id, label, description, enabled,
+      { id, label, description, enabled,
     ],
   },
   {
-    category: 'Vehicle Health',
-    settings: [
-      { id: 'health-critical', label: 'Critical failure predictions', description: 'Immediate alerts for high-probability failures', enabled: true },
-      { id: 'health-warning', label: 'Warning-level predictions', description: 'Moderate-risk failure predictions', enabled: true },
-      { id: 'health-summary', label: 'Daily fleet health summary', description: 'Daily digest of fleet health status', enabled: false },
+    category,
+    settings
+      { id, label, description, enabled,
+      { id, label, description, enabled,
+      { id, label, description, enabled,
     ],
   },
   {
-    category: 'Service Scheduling',
-    settings: [
-      { id: 'schedule-capacity', label: 'Capacity alerts', description: 'Alert when demand exceeds service center capacity', enabled: true },
-      { id: 'schedule-conflict', label: 'Scheduling conflicts', description: 'Notify when manual review is needed', enabled: true },
-      { id: 'schedule-summary', label: 'Weekly scheduling summary', description: 'Weekly report of scheduling performance', enabled: true },
+    category,
+    settings
+      { id, label, description, enabled,
+      { id, label, description, enabled,
+      { id, label, description, enabled,
     ],
   },
   {
-    category: 'Manufacturing Quality',
-    settings: [
-      { id: 'mfg-critical', label: 'Critical CAPA alerts', description: 'Immediate alerts for critical quality issues', enabled: true },
-      { id: 'mfg-insights', label: 'New AI insights available', description: 'Notify when AI generates new RCA insights', enabled: true },
-      { id: 'mfg-report', label: 'Monthly quality reports', description: 'Monthly manufacturing quality summary', enabled: false },
+    category,
+    settings
+      { id, label, description, enabled,
+      { id, label, description, enabled,
+      { id, label, description, enabled,
     ],
   },
 ];
@@ -65,7 +65,7 @@ export function NotificationPreferences() {
         setInAppEnabled(parsed.inAppEnabled ?? true);
         setNotificationSettings(parsed.settings ?? defaultNotificationSettings);
       } catch (error) {
-        console.error('Failed to load notification preferences:', error);
+        console.error('Failed to load notification preferences, error);
       }
     }
   }, []);
@@ -100,7 +100,7 @@ export function NotificationPreferences() {
       emailEnabled,
       smsEnabled,
       inAppEnabled,
-      settings: notificationSettings,
+      settings,
     };
     localStorage.setItem('notificationPreferences', JSON.stringify(preferences));
     
@@ -207,7 +207,7 @@ export function NotificationPreferences() {
       {/* Action Buttons */}
       
         
-          {hasChanges && !saveSuccess && (
+          {hasChanges && saveSuccess && (
             
               
               You have unsaved changes
@@ -219,7 +219,7 @@ export function NotificationPreferences() {
             Reset to Default
           
           
-            {isSaving ? 'Saving...' : 'Save Preferences'}
+            {isSaving ? 'Saving...' 
           
         
       

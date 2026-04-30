@@ -8,18 +8,18 @@ import {
 import { cn } from "./utils";
 import { Button, buttonVariants } from "./button";
 
-function Pagination({ className, ...props }: React.ComponentProps) {
+function Pagination({ className, ...props }) {
   return ();
 }
 
 function PaginationContent({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
-function PaginationItem({ ...props }: React.ComponentProps) {
+function PaginationItem({ ...props }) {
   return ;
 }
  & Pick, "size"> &
@@ -30,14 +30,14 @@ function PaginationLink({
   isActive,
   size = "icon",
   ...props
-}: PaginationLinkProps) {
+}) {
   return ();
 }
 
 function PaginationPrevious({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return (
     
       
@@ -49,7 +49,7 @@ function PaginationPrevious({
 function PaginationNext({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return (
     
       Next
@@ -61,7 +61,7 @@ function PaginationNext({
 function PaginationEllipsis({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return (
     
       

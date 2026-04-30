@@ -4,21 +4,21 @@ import * from "react";
 
 import { cn } from "./utils";
 
-function Table({ className, ...props }: React.ComponentProps) {
+function Table({ className, ...props }) {
   return ();
 }
 
-function TableHeader({ className, ...props }: React.ComponentProps) {
+function TableHeader({ className, ...props }) {
   return ();
 }
 
-function TableBody({ className, ...props }: React.ComponentProps) {
+function TableBody({ className, ...props }) {
   return ();
 }
 
-function TableFooter({ className, ...props }: React.ComponentProps) {
+function TableFooter({ className, ...props }) {
   return (
-    tr]:last:border-b-0",
+    tr],
         className,
       )}
       {...props}
@@ -26,13 +26,13 @@ function TableFooter({ className, ...props }: React.ComponentProps) {
   );
 }
 
-function TableRow({ className, ...props }: React.ComponentProps) {
+function TableRow({ className, ...props }) {
   return ();
 }
 
-function TableHead({ className, ...props }: React.ComponentProps) {
+function TableHead({ className, ...props }) {
   return (
-    [role=checkbox]]:translate-y-[2px]",
+    [role=checkbox]],
         className,
       )}
       {...props}
@@ -40,9 +40,9 @@ function TableHead({ className, ...props }: React.ComponentProps) {
   );
 }
 
-function TableCell({ className, ...props }: React.ComponentProps) {
+function TableCell({ className, ...props }) {
   return (
-    [role=checkbox]]:translate-y-[2px]",
+    [role=checkbox]],
         className,
       )}
       {...props}
@@ -53,7 +53,7 @@ function TableCell({ className, ...props }: React.ComponentProps) {
 function TableCaption({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 

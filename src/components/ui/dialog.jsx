@@ -8,32 +8,32 @@ import { cn } from "./utils";
 
 function Dialog({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
 function DialogTrigger({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
 function DialogPortal({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
 function DialogClose({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
 function DialogOverlay({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
@@ -41,7 +41,7 @@ function DialogContent({
   className,
   children,
   ...props
-}: React.ComponentProps) {
+}) {
   return (
     
       
@@ -56,25 +56,25 @@ function DialogContent({
   );
 }
 
-function DialogHeader({ className, ...props }: React.ComponentProps) {
+function DialogHeader({ className, ...props }) {
   return ();
 }
 
-function DialogFooter({ className, ...props }: React.ComponentProps) {
+function DialogFooter({ className, ...props }) {
   return ();
 }
 
 function DialogTitle({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function DialogDescription({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 

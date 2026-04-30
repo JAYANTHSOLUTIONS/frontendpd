@@ -12,19 +12,19 @@ import { cn } from "./utils";
 
 function Select({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
 function SelectGroup({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
 function SelectValue({
   ...props
-}: React.ComponentProps) {
+}) {
   return ;
 }
 
@@ -33,8 +33,8 @@ function SelectTrigger({
   size = "default",
   children,
   ...props
-}: React.ComponentProps & {
-  size?: "sm" | "default";
+}
+  size?
 }) {
   return (
     
@@ -51,7 +51,7 @@ function SelectContent({
   children,
   position = "popper",
   ...props
-}: React.ComponentProps) {
+}) {
   return (
     
       
@@ -68,7 +68,7 @@ function SelectContent({
 function SelectLabel({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
@@ -76,7 +76,7 @@ function SelectItem({
   className,
   children,
   ...props
-}: React.ComponentProps) {
+}) {
   return (
     
       
@@ -92,21 +92,21 @@ function SelectItem({
 function SelectSeparator({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function SelectScrollUpButton({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 
 function SelectScrollDownButton({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 

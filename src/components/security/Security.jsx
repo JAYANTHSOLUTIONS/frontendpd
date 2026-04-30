@@ -37,27 +37,27 @@ export function Security() {
       Array.isArray(vehicle.voice_transcript) && vehicle.voice_transcript.length > 0,
     );
 
-    if (!candidate || !candidate.voice_transcript?.length) {
+    if (candidate || candidate.voice_transcript?.length) {
       return null;
     }
 
     return {
-      customerName: 'Customer',
-      vin: candidate.vin,
-      duration: `${candidate.voice_transcript.length} turns`,
-      scheduledDate: candidate.scheduled_date
+      customerName,
+      vin,
+      duration,
+      scheduledDate
         ? new Date(candidate.scheduled_date).toLocaleString()
-        : 'Not scheduled',
-      transcript: candidate.voice_transcript.map((entry, index) => ({
-        id: index + 1,
-        speaker: String(entry.role || '').toLowerCase().includes('user') ? 'Customer' : 'AI Agent',
-        text: entry.content,
-        time: `${index + 1}`,
+        ,
+      transcript, index) => ({
+        id,
+        speaker).toLowerCase().includes('user') ? 'Customer' ,
+        text,
+        time,
       })),
-      audio_url: null,
-      customerSentiment: candidate.probability > 80 ? 'Risk sensitive' : 'Neutral',
-      channel: 'Voice Transcript',
-      status: 'success',
+      audio_url,
+      customerSentiment> 80 ? 'Risk sensitive' ,
+      channel,
+      status,
     };
   }, [fleet]);
 

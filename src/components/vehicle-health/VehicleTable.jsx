@@ -33,28 +33,28 @@ import { stream } from '../../services/stream';
 // =========================================================
 // 🖼️ SMART IMAGE SELECTOR
 // =========================================================
-const DEFAULT_VEHICLE_IMAGE = 'https://via.placeholder.com/640x360?text=Vehicle+Image';
+const DEFAULT_VEHICLE_IMAGE = 'https=Vehicle+Image';
 
 const getVehicleImage = (model) => {
-  const safeModel = typeof model === 'string' ? model : '';
-  if (!safeModel.trim()) return DEFAULT_VEHICLE_IMAGE;
+  const safeModel = typeof model === 'string' ? model 
+  if (safeModel.trim()) return DEFAULT_VEHICLE_IMAGE;
 
-  if (safeModel.includes('Thar')) return 'https://i.pinimg.com/736x/e6/60/40/e660403a381aad173d1badfef26f4940.jpg';
-  if (safeModel.includes('Scorpio N')) return 'https://i.pinimg.com/1200x/c6/8c/93/c68c93824a95b83b4dbe91427aac8d1a.jpg';
-  if (safeModel.includes('Scorpio Classic')) return 'https://i.pinimg.com/736x/f2/cf/5e/f2cf5ef4e4b51d29e3420fc32105c3ca.jpg';
-  if (safeModel.includes('XUV 3XO')) return 'https://i.pinimg.com/736x/ef/63/1a/ef631aa7b136ab89aa3b9032ca948ca9.jpg';
-  if (safeModel.includes('XUV700')) return 'https://i.pinimg.com/736x/8e/17/c3/8e17c39f9b780e88a10c2044b838f61e.jpg';
-  if (safeModel.includes('City')) return 'https://i.pinimg.com/1200x/4c/87/2c/4c872ce00a4f8356cefb005088f3b8bf.jpg';
-  if (safeModel.includes('Elevate')) return 'https://i.pinimg.com/1200x/a6/42/c4/a642c4eaf195c46ef3adbc1e13dac0e4.jpg';
-  if (safeModel.includes('HeavyHaul')) return 'https://i.pinimg.com/736x/f2/cf/5e/f2cf5ef4e4b51d29e3420fc32105c3ca.jpg';
-  if (safeModel.includes('Mahindra BE 6 Batman Edition')) return 'https://i.pinimg.com/736x/dc/5d/d1/dc5dd16571c1d804e9a4ef969e115112.jpg';
-  if (safeModel.includes('Mahindra BE 6')) return 'https://imgd.aeplcdn.com/664x374/n/cw/ec/131825/be-6-exterior-right-front-three-quarter-6.png?isig=0&q=80';
-  if (safeModel.includes('Mahindra XEV 9S')) return 'https://imgd.aeplcdn.com/642x361/n/cw/ec/212003/xev9s-exterior-right-front-three-quarter-11.png?isig=0&q=75';
-  if (safeModel.includes('MG Windsor EV')) return 'https://i.pinimg.com/1200x/2d/ae/65/2dae657c7e74c1cd01784dad041799a7.jpg';
-  if (safeModel.includes('BMW I7')) return 'https://i.pinimg.com/736x/c7/dd/87/c7dd874870c2da409fb6bf4bfb90e94d.jpg';
-  if (safeModel.includes('Audi e-tron GT')) return 'https://i.pinimg.com/736x/f8/35/a3/f835a3db74f463fc1d221028f6de05d3.jpg';
-  if (safeModel.includes('Volvo EC40')) return 'https://i.pinimg.com/1200x/dc/81/00/dc81008bc6afb0a656d508aad5103ff6.jpg';
-  if (safeModel.includes('Porsche Taycan')) return 'https://imgd.aeplcdn.com/664x374/n/cw/ec/45063/taycan-exterior-right-front-three-quarter-6.png?isig=0&q=80';
+  if (safeModel.includes('Thar')) return 'https
+  if (safeModel.includes('Scorpio N')) return 'https
+  if (safeModel.includes('Scorpio Classic')) return 'https
+  if (safeModel.includes('XUV 3XO')) return 'https
+  if (safeModel.includes('XUV700')) return 'https
+  if (safeModel.includes('City')) return 'https
+  if (safeModel.includes('Elevate')) return 'https
+  if (safeModel.includes('HeavyHaul')) return 'https
+  if (safeModel.includes('Mahindra BE 6 Batman Edition')) return 'https
+  if (safeModel.includes('Mahindra BE 6')) return 'https=0&q=80';
+  if (safeModel.includes('Mahindra XEV 9S')) return 'https=0&q=75';
+  if (safeModel.includes('MG Windsor EV')) return 'https
+  if (safeModel.includes('BMW I7')) return 'https
+  if (safeModel.includes('Audi e-tron GT')) return 'https
+  if (safeModel.includes('Volvo EC40')) return 'https
+  if (safeModel.includes('Porsche Taycan')) return 'https=0&q=80';
 
   return DEFAULT_VEHICLE_IMAGE;
 };
@@ -64,65 +64,65 @@ const STREAM_FALLBACK_POLL_MS = 5000;
 const STREAM_STALE_AFTER_MS = 7000;
 const FLEET_LOAD_TIMEOUT_MS = 9000;
 
-const normalizeVehicleId = (value): string => {
-  if (typeof value !== 'string') {
+const normalizeVehicleId = (value)=> {
+  if (typeof value == 'string') {
     return '';
   }
   return value.trim().toUpperCase();
 };
 
-const toFiniteNumber = (value, fallback): number => {
+const toFiniteNumber = (value, fallback)=> {
   const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : fallback;
+  return Number.isFinite(parsed) ? parsed 
 };
 
-const normalizeMetric = (value, fallback, digits = 1): number => {
+const normalizeMetric = (value, fallback, digits = 1)=> {
   const parsed = toFiniteNumber(value, fallback);
   const factor = 10 ** digits;
   return Math.round(parsed * factor) / factor;
 };
 
-const normalizeOverrideKeys = (value): string[] => {
-  if (!Array.isArray(value)) {
+const normalizeOverrideKeys = (value)=> {
+  if (Array.isArray(value)) {
     return [];
   }
 
   const normalized = value
-    .map((entry) => (typeof entry === 'string' ? entry.trim() : String(entry).trim()))
+    .map((entry) => (typeof entry === 'string' ? entry.trim() ).trim()))
     .filter(Boolean);
   return Array.from(new Set(normalized));
 };
 
-const formatMetric = (value, digits = 1): string => {
-  if (!Number.isFinite(value)) {
+const formatMetric = (value, digits = 1)=> {
+  if (Number.isFinite(value)) {
     return '--';
   }
 
   const normalized = normalizeMetric(value, value, digits);
-  return Number.isInteger(normalized) ? `${normalized}` : normalized.toFixed(digits);
+  return Number.isInteger(normalized) ? `${normalized}` );
 };
 
-const normalizeOptionalString = (value): string | undefined => {
-  if (typeof value !== 'string') {
+const normalizeOptionalString = (value)=> {
+  if (typeof value == 'string') {
     return undefined;
   }
   const trimmed = value.trim();
-  return trimmed ? trimmed : undefined;
+  return trimmed ? trimmed 
 };
 
-const normalizeDisplayString = (value, fallback): string => {
-  if (typeof value !== 'string') {
+const normalizeDisplayString = (value, fallback)=> {
+  if (typeof value == 'string') {
     return fallback;
   }
   const trimmed = value.trim();
-  return trimmed ? trimmed : fallback;
+  return trimmed ? trimmed 
 };
 
-const normalizeDiagnosisSource = (source, fallbackReason?: string): string | undefined => {
+const normalizeDiagnosisSource = (source, fallbackReason?)=> {
   const normalizedFallback = normalizeOptionalString(fallbackReason);
   const rawSource = normalizeOptionalString(source);
-  if (!rawSource) {
-    return normalizedFallback ? 'rules_fallback' : undefined;
+  if (rawSource) {
+    return normalizedFallback ? 'rules_fallback' 
   }
 
   const normalized = rawSource.toLowerCase().replace(/[\s-]+/g, '_');
@@ -138,21 +138,21 @@ const normalizeDiagnosisSource = (source, fallbackReason?: string): string | und
   return normalized;
 };
 
-const getDiagnosisSourceBadge = (source?: string, fallbackReason?: string): { label: string; className: string } => {
+const getDiagnosisSourceBadge = (source?, fallbackReason?){ label=> {
   const normalizedSource = normalizeDiagnosisSource(source, fallbackReason);
   if (normalizedSource === 'llm') {
-    return { label: 'LLM', className: 'border-emerald-200 bg-emerald-50 text-emerald-700' };
+    return { label, className
   }
   if (normalizedSource === 'rules_fallback') {
-    return { label: 'Rules Fallback', className: 'border-amber-200 bg-amber-50 text-amber-700' };
+    return { label, className
   }
   if (normalizedSource === 'local_fallback') {
-    return { label: 'Local Fallback', className: 'border-purple-200 bg-purple-50 text-purple-700' };
+    return { label, className
   }
-  return { label: 'Source N/A', className: 'border-slate-200 bg-slate-100 text-slate-600' };
+  return { label, className
 };
 
-const normalizeVehicleSummary = (vehicle): VehicleSummary => {
+const normalizeVehicleSummary = (vehicle)=> {
   const manualOverrideKeys = normalizeOverrideKeys(vehicle.manual_override_keys);
   const manualOverrideActive = Boolean(vehicle.manual_override_active || manualOverrideKeys.length > 0);
   const fallbackReason = normalizeOptionalString(vehicle.fallback_reason);
@@ -163,24 +163,24 @@ const normalizeVehicleSummary = (vehicle): VehicleSummary => {
 
   return {
     ...vehicle,
-    vin: normalizeVehicleId(vehicle.vin),
-    model: normalizedModel,
-    telematics: manualOverrideActive ? 'Live (Manual Override)' : normalizedTelematics,
-    engine_temp: normalizeMetric(vehicle.engine_temp, 0),
-    oil_pressure: normalizeMetric(vehicle.oil_pressure, 0),
-    battery_voltage: normalizeMetric(vehicle.battery_voltage, 24.0),
-    probability: vehicle.probability > 0 ? vehicle.probability : 15,
-    predictedFailure: vehicle.probability > 0 ? normalizedFailure : 'System Healthy',
-    action: normalizedAction,
-    manual_override_active: manualOverrideActive,
-    manual_override_keys: manualOverrideKeys,
-    diagnosis_source: normalizeDiagnosisSource(vehicle.diagnosis_source, fallbackReason),
-    fallback_reason: fallbackReason,
+    vin),
+    model,
+    telematics)' ,
+    engine_temp, 0),
+    oil_pressure, 0),
+    battery_voltage, 24.0),
+    probability> 0 ? vehicle.probability ,
+    predictedFailure> 0 ? normalizedFailure ,
+    action,
+    manual_override_active,
+    manual_override_keys,
+    diagnosis_source, fallbackReason),
+    fallback_reason,
   };
 };
 
 
-export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableProps) {
+export function VehicleTable({ onSelectVehicle, selectedVehicle }) {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isStreamConnected, setIsStreamConnected] = useState(false);
@@ -193,7 +193,7 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
   const [globalFilter, setGlobalFilter] = useState('');
 
   const clearStaleStreamTimer = useCallback(() => {
-    if (staleStreamTimerRef.current !== null) {
+    if (staleStreamTimerRef.current == null) {
       window.clearTimeout(staleStreamTimerRef.current);
       staleStreamTimerRef.current = null;
     }
@@ -233,7 +233,7 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
 
     const unsubscribeConnection = stream.subscribeConnection((connected) => {
       setIsStreamConnected(connected);
-      if (!connected) {
+      if (connected) {
         clearStaleStreamTimer();
         setHasFreshStream(false);
       }
@@ -242,7 +242,7 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
     const unsubscribeEvents = stream.subscribe((event) => {
       const payload = event.payload ?? {};
       const vehicleId = normalizeVehicleId(payload.vehicle_id);
-      if (!vehicleId) {
+      if (vehicleId) {
         return;
       }
 
@@ -255,7 +255,7 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
 
         setData((previous) =>
           previous.map((vehicle) => {
-            if (normalizeVehicleId(vehicle.vin) !== vehicleId) {
+            if (normalizeVehicleId(vehicle.vin) == vehicleId) {
               return vehicle;
             }
 
@@ -267,7 +267,7 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
             );
 
             let nextAction = vehicle.action;
-            if (!vehicle.action.includes("Booked")) {
+            if (vehicle.action.includes("Booked")) {
               if (riskLevel === "CRITICAL") {
                 nextAction = "Critical Alert";
               } else if (riskLevel === "HIGH" || anomalyDetected) {
@@ -280,19 +280,19 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
             const nextFailure =
               anomalyDetected && anomalyLevel
                 ? `Anomaly ${anomalyLevel}`
-                : vehicle.predictedFailure || "System Healthy";
+                
 
             return {
               ...vehicle,
-              telematics: manualOverrideActive ? 'Live (Manual Override)' : 'Live',
-              engine_temp: normalizeMetric(payload.engine_temp_c, vehicle.engine_temp || 0),
-              oil_pressure: normalizeMetric(payload.oil_pressure_psi, vehicle.oil_pressure || 0),
-              battery_voltage: normalizeMetric(payload.battery_voltage, vehicle.battery_voltage || 24),
-              probability: nextRisk,
-              action: nextAction,
-              predictedFailure: nextFailure,
-              manual_override_active: manualOverrideActive,
-              manual_override_keys: manualOverrideKeys,
+              telematics)' ,
+              engine_temp, vehicle.engine_temp || 0),
+              oil_pressure, vehicle.oil_pressure || 0),
+              battery_voltage, vehicle.battery_voltage || 24),
+              probability,
+              action,
+              predictedFailure,
+              manual_override_active,
+              manual_override_keys,
             };
           })
         );
@@ -300,12 +300,12 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
       }
 
       if (event.topic === "anomaly.event") {
-        const reasons = Array.isArray(payload.reasons) ? payload.reasons : [];
-        const firstReason = reasons.length > 0 ? String(reasons[0]) : "";
+        const reasons = Array.isArray(payload.reasons) ? payload.reasons 
+        const firstReason = reasons.length > 0 ? String(reasons[0]) 
 
         setData((previous) =>
           previous.map((vehicle) => {
-            if (normalizeVehicleId(vehicle.vin) !== vehicleId) {
+            if (normalizeVehicleId(vehicle.vin) == vehicleId) {
               return vehicle;
             }
 
@@ -316,9 +316,9 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
 
             return {
               ...vehicle,
-              probability: nextRisk,
-              predictedFailure: firstReason || `Anomaly ${String(payload.anomaly_level ?? "WATCH")}`,
-              action: riskLevel === "CRITICAL" ? "Critical Alert" : "Watch Alert",
+              probability,
+              predictedFailure)}`,
+              action=== "CRITICAL" ? "Critical Alert" ,
             };
           })
         );
@@ -326,13 +326,13 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
       }
 
       if (event.topic === "analysis.completed") {
-        const bookingId = typeof payload.booking_id === "string" ? payload.booking_id : "";
+        const bookingId = typeof payload.booking_id === "string" ? payload.booking_id 
         const diagnosisSource = normalizeDiagnosisSource(payload.diagnosis_source, normalizeOptionalString(payload.fallback_reason));
         const fallbackReason = normalizeOptionalString(payload.fallback_reason);
 
         setData((previous) =>
           previous.map((vehicle) => {
-            if (normalizeVehicleId(vehicle.vin) !== vehicleId) {
+            if (normalizeVehicleId(vehicle.vin) == vehicleId) {
               return vehicle;
             }
 
@@ -343,17 +343,16 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
 
             return {
               ...vehicle,
-              probability: nextRisk,
-              action:
-                bookingId || vehicle.action.includes("Booked")
+              probability,
+              action)
                   ? "Service Booked"
-                  : riskLevel === "CRITICAL"
+                  === "CRITICAL"
                     ? "Critical Alert"
-                    : riskLevel === "HIGH"
+                    === "HIGH"
                       ? "Watch Alert"
-                      : "Monitoring",
-              diagnosis_source: diagnosisSource || vehicle.diagnosis_source,
-              fallback_reason: fallbackReason || vehicle.fallback_reason,
+                      ,
+              diagnosis_source,
+              fallback_reason,
             };
           })
         );
@@ -368,7 +367,7 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
   }, [clearStaleStreamTimer, markStreamHeartbeat]);
 
   useEffect(() => {
-    const intervalMs = isStreamConnected ? STREAM_CONNECTED_POLL_MS : STREAM_FALLBACK_POLL_MS;
+    const intervalMs = isStreamConnected ? STREAM_CONNECTED_POLL_MS 
     const intervalId = window.setInterval(() => {
       void loadFleet();
     }, intervalMs);
@@ -381,34 +380,34 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
   // 2. DEFINE COLUMNS
   const columns = useMemo[]>(() => [
     {
-      accessorKey: "image",
-      header: "Image",
-      cell: ({ row }) => (),
+      accessorKey,
+      header,
+      cell) => (),
     },
     {
-      accessorKey: "vin",
-      header: ({ column }) => (
+      accessorKey,
+      header) => (
          column.toggleSorting(column.getIsSorted() === "asc")}>
           VIN 
         
       ),
-      cell: ({ getValue }) => {getValue()},
+      cell) => {getValue()},
     },
     {
-      accessorKey: "model",
-      header: "Model",
-      cell: ({ getValue }) => {
+      accessorKey,
+      header,
+      cell) => {
         const value = getValue();
         const model = normalizeDisplayString(value, 'Unknown Model');
         return {model};
       },
     },
     
-    // ✅ NEW COLUMN: Engine Temp
+    // ✅ NEW COLUMN
     {
-      accessorKey: "engine_temp",
-      header: "Temp",
-      cell: ({ row }) => {
+      accessorKey,
+      header,
+      cell) => {
         const temp = normalizeMetric(row.original.engine_temp, 0);
         const isHot = temp > 105;
         return (
@@ -419,11 +418,11 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
       },
     },
 
-    // ✅ NEW COLUMN: Oil Pressure
+    // ✅ NEW COLUMN
     {
-      accessorKey: "oil_pressure",
-      header: "Oil (PSI)",
-      cell: ({ row }) => {
+      accessorKey,
+      header)",
+      cell) => {
         const oil = normalizeMetric(row.original.oil_pressure, 0);
         const isLow = oil 
               {formatMetric(oil)}
@@ -432,11 +431,11 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
       },
     },
 
-    // ✅ NEW COLUMN: Battery
+    // ✅ NEW COLUMN
     {
-      accessorKey: "battery_voltage",
-      header: "Batt (V)",
-      cell: ({ row }) => {
+      accessorKey,
+      header)",
+      cell) => {
         const battery = normalizeMetric(row.original.battery_voltage, 24);
         return (
           
@@ -447,16 +446,14 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
     },
 
     {
-      accessorKey: "predictedFailure",
-      header: "Diagnosis",
-      cell: ({ row }) => {
+      accessorKey,
+      header,
+      cell) => {
         const prob = row.original.probability;
         const sourceBadge = getDiagnosisSourceBadge(row.original.diagnosis_source, row.original.fallback_reason);
         return (
           
-            = 80 ? 'bg-red-100 text-red-700' :
-              prob >= 50 ? 'bg-amber-100 text-amber-700' :
-              'bg-slate-100 text-slate-600'
+            = 80 ? 'bg-red-100 text-red-700' >= 50 ? 'bg-amber-100 text-amber-700' 
             }`}>
               {row.original.predictedFailure}
             
@@ -468,9 +465,9 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
       },
     },
     {
-      accessorKey: "action",
-      header: "Status",
-      cell: ({ row, getValue }) => {
+      accessorKey,
+      header,
+      cell, getValue }) => {
         const status = normalizeDisplayString(getValue(), 'Monitoring');
         const manualOverrideActive = Boolean(row.original.manual_override_active);
         let style = 'border-slate-200 bg-slate-50 text-slate-600';
@@ -500,19 +497,19 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
   const table = useReactTable({
     data,
     columns,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    state: {
+    getCoreRowModel),
+    getSortedRowModel),
+    getFilteredRowModel),
+    getPaginationRowModel),
+    state
       sorting,
       columnFilters,
       globalFilter,
     },
-    onSortingChange: setSorting,
-    onColumnFiltersChange: setColumnFilters,
-    onGlobalFilterChange: setGlobalFilter,
-    globalFilterFn: (row, columnId, filterValue) => {
+    onSortingChange,
+    onColumnFiltersChange,
+    onGlobalFilterChange,
+    globalFilterFn, columnId, filterValue) => {
       const safeValue = String(row.getValue(columnId) || "");
       return safeValue.toLowerCase().includes(filterValue.toLowerCase());
     }
@@ -521,7 +518,7 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
   // 4. HANDLE EXPORT
   const handleExport = () => {
     const rows = table.getFilteredRowModel().rows;
-    if (!rows || rows.length === 0) {
+    if (rows || rows.length === 0) {
         alert("No data available to export.");
         return;
     }
@@ -556,7 +553,7 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
     });
 
     const csvContent = [headers.join(","), ...csvRows].join("\n");
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const blob = new Blob([csvContent], { type=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -573,7 +570,7 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
           Vehicle Fleet Overview
           
             
-              {isStreamConnected ? "Stream Live" : "Polling Fallback"}
+              {isStreamConnected ? "Stream Live" 
             
             
             {/* 🔍 SEARCH BAR */}
@@ -604,7 +601,7 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
                     
                       {header.isPlaceholder
                         ? null
-                        : flexRender(header.column.columnDef.header, header.getContext())}
+                        , header.getContext())}
                     
                   ))}
                 
@@ -615,7 +612,7 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
               {table.getRowModel().rows?.length ? (
                 table.getRowModel().rows.map((row) => (
                    onSelectVehicle(row.original.vin)}
-                    className={`cursor-pointer transition-colors hover:bg-slate-50 ${selectedVehicle === row.original.vin ? 'bg-blue-50 border-l-4 border-blue-500' : ''}`}
+                    className={`cursor-pointer transition-colors hover=== row.original.vin ? 'bg-blue-50 border-l-4 border-blue-500' 
                   >
                     {row.getVisibleCells().map((cell) => (
                       
@@ -624,10 +621,10 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
                     ))}
                   
                 ))
-              ) : (
+              ) 
                 
                   
-                    {loading ? "Loading Fleet Data..." : "No results found."}
+                    {loading ? "Loading Fleet Data..." 
                   
                 
               )}
@@ -638,13 +635,13 @@ export function VehicleTable({ onSelectVehicle, selectedVehicle }: VehicleTableP
         {/* PAGINATION */}
         
            table.previousPage()}
-            disabled={!table.getCanPreviousPage()}
+            disabled={table.getCanPreviousPage()}
           >
             
             Previous
           
            table.nextPage()}
-            disabled={!table.getCanNextPage()}
+            disabled={table.getCanNextPage()}
           >
             Next
             

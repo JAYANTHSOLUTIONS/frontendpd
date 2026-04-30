@@ -7,28 +7,28 @@ export class DiagnosisErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      hasError: false,
-      errorMessage: '',
+      hasError,
+      errorMessage,
     };
   }
 
-  static getDerivedStateFromError(error): DiagnosisErrorBoundaryState {
+  static getDerivedStateFromError(error){
     return {
-      hasError: true,
-      errorMessage: error instanceof Error ? error.message : 'Unknown diagnosis page error',
+      hasError,
+      errorMessage,
     };
   }
 
-  componentDidCatch(error): void {
-    console.error('[DiagnosisErrorBoundary] Diagnosis page crashed:', error);
+  componentDidCatch(error){
+    console.error('[DiagnosisErrorBoundary] Diagnosis page crashed, error);
   }
 
   private handleRetry = () => {
-    this.setState({ hasError: false, errorMessage: '' });
+    this.setState({ hasError, errorMessage);
   };
 
   render() {
-    if (!this.state.hasError) {
+    if (this.state.hasError) {
       return this.props.children;
     }
 

@@ -33,7 +33,7 @@ import { api, NotificationItem } from '../../services/api';
 import { stream } from '../../services/stream';
 
 
-export function Header({ onNavigate, onMenuClick }: HeaderProps) {
+export function Header({ onNavigate, onMenuClick }) {
   const { user, logout } = useAuth(); // ✅ Get logout function
   const [profilePanelOpen, setProfilePanelOpen] = useState(false);
 
@@ -41,7 +41,7 @@ export function Header({ onNavigate, onMenuClick }: HeaderProps) {
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
 
-  const handleAvatarClick = (event: MouseEvent) => {
+  const handleAvatarClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
 
@@ -49,7 +49,7 @@ export function Header({ onNavigate, onMenuClick }: HeaderProps) {
     setAnchorEl(null);
   };
 
-  // ✅ New Handler: Handles the Logout Logic
+  // ✅ New Handler
   const handleLogout = () => {
     handleMenuClose(); // Close the menu
     if (logout) {
@@ -58,11 +58,11 @@ export function Header({ onNavigate, onMenuClick }: HeaderProps) {
   };
 
   const [notifications, setNotifications] = useState([]);
-  const unreadCount = notifications.filter((n) => !n.read).length;
+  const unreadCount = notifications.filter((n) => n.read).length;
 
   const loadNotifications = async () => {
     try {
-      const rows = await api.getNotifications({ recipient: user?.email, limit: 10 });
+      const rows = await api.getNotifications({ recipient, limit);
       setNotifications(rows);
     } catch {
       // Keep UI usable even if notifications endpoint is unavailable.
@@ -77,7 +77,7 @@ export function Header({ onNavigate, onMenuClick }: HeaderProps) {
   useEffect(() => {
     stream.start();
     const unsubscribe = stream.subscribe((event) => {
-      if (event.topic !== 'notification.created' && event.topic !== 'notification.updated') {
+      if (event.topic == 'notification.created' && event.topic == 'notification.updated') {
         return;
       }
       void loadNotifications();
@@ -88,8 +88,8 @@ export function Header({ onNavigate, onMenuClick }: HeaderProps) {
     };
   }, [user?.email]);
 
-  const formatNotificationTime = (sentAt?: string) => {
-    if (!sentAt) {
+  const formatNotificationTime = (sentAt?) => {
+    if (sentAt) {
       return 'just now';
     }
 
@@ -100,7 +100,7 @@ export function Header({ onNavigate, onMenuClick }: HeaderProps) {
 
     const minutes = Math.round((Date.now() - parsed.getTime()) / 60000);
     if (minutes  {
-    if (!notification.id || notification.read) {
+    if (notification.id || notification.read) {
       return;
     }
 
@@ -111,9 +111,9 @@ export function Header({ onNavigate, onMenuClick }: HeaderProps) {
           item.id === notification.id
             ? {
                 ...item,
-                read: true,
+                read,
               }
-            : item,
+            ,
         ),
       );
     } catch {
@@ -123,12 +123,12 @@ export function Header({ onNavigate, onMenuClick }: HeaderProps) {
 
   const initials = user?.fullName
     ? user.fullName.split(' ').map((n) => n[0]).join('').substring(0, 2).toUpperCase()
-    : 'U';
+    
 
   return (
     
       
-      {/* Left Side: Menu Toggle + Search */}
+      {/* Left Side
       
         
              
@@ -162,7 +162,7 @@ export function Header({ onNavigate, onMenuClick }: HeaderProps) {
               
                 No notifications yet
               
-            ) : (
+            ) 
               notifications.map((notification) => (
                  void markAsRead(notification)}
                 >
@@ -170,7 +170,7 @@ export function Header({ onNavigate, onMenuClick }: HeaderProps) {
                     
                       {notification.title || notification.message || 'Notification'}
                     
-                    {!notification.read && }
+                    {notification.read && }
                   
                   {notification.message && (
                     {notification.message}
@@ -184,7 +184,7 @@ export function Header({ onNavigate, onMenuClick }: HeaderProps) {
 
         {/* Quick Settings Button */}
          onNavigate?.('settings')}
-          className="relative hover:bg-slate-100 hidden md:flex"
+          className="relative hover
           title="Settings"
         >
           
@@ -219,7 +219,7 @@ export function Header({ onNavigate, onMenuClick }: HeaderProps) {
                 
                 Settings
             
-            {/* ✅ FIXED: Logout Button now calls handleLogout */}
+            {/* ✅ FIXED
             
                 
                     

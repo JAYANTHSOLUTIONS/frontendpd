@@ -8,7 +8,7 @@ import { cn } from "./utils";
 function Switch({
   className,
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 

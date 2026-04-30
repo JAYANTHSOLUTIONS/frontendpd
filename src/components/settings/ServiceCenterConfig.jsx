@@ -60,10 +60,10 @@ export function ServiceCenterConfig() {
         
         
           {[
-            { id: 'bay-1', name: 'Bay 1', type: 'General Service' },
-            { id: 'bay-2', name: 'Bay 2', type: 'General Service' },
-            { id: 'bay-3', name: 'Bay 3', type: 'Heavy Repair' },
-            { id: 'bay-4', name: 'Bay 4', type: 'Express Service' },
+            { id, name, type,
+            { id, name, type,
+            { id, name, type,
+            { id, name, type,
           ].map((bay) => (
             
               

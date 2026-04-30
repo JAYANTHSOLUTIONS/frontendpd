@@ -5,7 +5,7 @@ import { ScrollArea } from '../ui/scroll-area';
 import { CheckCircle, XCircle, AlertCircle } from 'lucide-react';
 import { api, ActivityLog } from '../../services/api';
 
-const toStatus = (type: ActivityLog['type']): 'success' | 'warning' | 'blocked' => {
+const toStatus = (type)=> {
   if (type === 'alert') {
     return 'blocked';
   }
@@ -15,7 +15,7 @@ const toStatus = (type: ActivityLog['type']): 'success' | 'warning' | 'blocked' 
   return 'success';
 };
 
-const formatTime = (value): string => {
+const formatTime = (value)=> {
   const parsed = new Date(value);
   if (Number.isNaN(parsed.getTime())) {
     return value;

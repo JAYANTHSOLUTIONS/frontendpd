@@ -4,7 +4,7 @@ import { Header } from './Header';
 import { Footer } from './Footer';
 
 
-export function DashboardLayout({ children, currentPage, onNavigate }: DashboardLayoutProps) {
+export function DashboardLayout({ children, currentPage, onNavigate }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
@@ -16,7 +16,7 @@ export function DashboardLayout({ children, currentPage, onNavigate }: Dashboard
 
       
         
-        {/* ✅ CHANGED: Connected onMenuClick to open the sidebar */}
+        {/* ✅ CHANGED
          setIsSidebarOpen(true)} 
         />
         

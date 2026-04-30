@@ -9,7 +9,7 @@ function ScrollArea({
   className,
   children,
   ...props
-}: React.ComponentProps) {
+}) {
   return (
     
       
@@ -25,7 +25,7 @@ function ScrollBar({
   className,
   orientation = "vertical",
   ...props
-}: React.ComponentProps) {
+}) {
   return ();
 }
 

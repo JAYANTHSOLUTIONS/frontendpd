@@ -24,28 +24,28 @@ import {
 
 const apiKeys = [
   {
-    id: '1',
-    name: 'Production API Key',
-    key: 'pk_live_51JxY2zK3b4c5d6e7f8g9h0i1j2k3l4m',
-    created: '2024-11-15',
-    lastUsed: '2 hours ago',
-    status: 'active',
+    id,
+    name,
+    key,
+    created,
+    lastUsed,
+    status,
   },
   {
-    id: '2',
-    name: 'Development API Key',
-    key: 'pk_test_51JxY2zK3b4c5d6e7f8g9h0i1j2k3l4m',
-    created: '2024-10-20',
-    lastUsed: '1 day ago',
-    status: 'active',
+    id,
+    name,
+    key,
+    created,
+    lastUsed,
+    status,
   },
   {
-    id: '3',
-    name: 'Legacy API Key',
-    key: 'pk_old_51JxY2zK3b4c5d6e7f8g9h0i1j2k3l4m',
-    created: '2024-06-10',
-    lastUsed: '3 months ago',
-    status: 'inactive',
+    id,
+    name,
+    key,
+    created,
+    lastUsed,
+    status,
   },
 ];
 
@@ -98,7 +98,7 @@ export function ApiKeyManagement() {
               
               
                 
-                  ⚠️ Important: Copy and save your API key immediately after generation.
+                  ⚠️ Important
                   For security reasons, you won't be able to view it again.
                 
               
@@ -133,9 +133,9 @@ export function ApiKeyManagement() {
                     
                       {maskKey(apiKey.key, apiKey.id)}
                     
-                     setShowKey(showKey === apiKey.id ? null : apiKey.id)}
+                     setShowKey(showKey === apiKey.id ? null )}
                     >
-                      {showKey === apiKey.id ? () : ()}
+                      {showKey === apiKey.id ? () )}
                     
                      copyToClipboard(apiKey.key)}
                     >
@@ -187,7 +187,7 @@ export function ApiKeyManagement() {
           
           
             •
-            Rotate API keys regularly (recommended: every 90 days)
+            Rotate API keys regularly (recommended)
           
           
             •

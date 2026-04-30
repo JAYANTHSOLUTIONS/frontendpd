@@ -1,47 +1,46 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import Cookies from 'js-cookie';
-
-// 1. Define what the User object looks like
-
-
-// 2. Update the Context Type to accept (token, user)
-
+import { createContext, useContext, useState, useEffect } from 'react';
+import { authApi } from '../../services/authApi.js';
 
 const AuthContext = createContext(undefined);
 
-export function AuthProvider({ children }: { children: }) {
+export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
+  const [token, setToken] = useState(localStorage.getItem('token'));
   const [isLoading, setIsLoading] = useState(true);
 
+  // 1. On mount (or token change), fetch the user profile
   useEffect(() => {
-    // On load, check if cookie exists
-    const token = Cookies.get('authToken');
-    const storedUser = localStorage.getItem('userProfile');
-
-    if (token && storedUser) {
-      try {
-        setUser(JSON.parse(storedUser));
-      } catch (e) {
-        console.error("Failed to parse user data");
+    const fetchUser = async () => {
+      if (token) {
+        setUser(null);
+        setIsLoading(false);
+        return;
       }
-    }
-    setIsLoading(false);
-  }, []);
 
-  // 3. Update the login implementation
-  const login = (token, userData) => {
-    // Save Token to Cookie
-    Cookies.set('authToken', token, { expires: 1, secure: false }); 
-    
-    // Save User Data to LocalStorage (so we remember their name/role)
-    localStorage.setItem('userProfile', JSON.stringify(userData));
-    
-    setUser(userData);
+      try {
+        const userData = await authApi.getCurrentUser(token);
+        setUser(userData);
+      } catch (error) {
+        console.error("Auth Error, error);
+        logout();
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchUser();
+  }, [token]);
+
+  // 2. Login Action
+  const login = (newToken) => {
+    localStorage.setItem('token', newToken);
+    setToken(newToken);
   };
 
+  // 3. Logout Action
   const logout = () => {
-    Cookies.remove('authToken');
-    localStorage.removeItem('userProfile');
+    localStorage.removeItem('token');
+    setToken(null);
     setUser(null);
   };
 
@@ -52,6 +51,7 @@ export function AuthProvider({ children }: { children: }) {
   );
 }
 
+// Custom hook for easy access
 export function useAuth() {
   const context = useContext(AuthContext);
   if (context === undefined) {

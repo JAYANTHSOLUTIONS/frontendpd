@@ -8,8 +8,8 @@ import { useAuth } from '../../context/AuthContext';
 import { api, SchedulingRecommendationResult } from '../../services/api';
 
 
-const formatSlot = (value?: string): string => {
-  if (!value) {
+const formatSlot = (value?)=> {
+  if (value) {
     return 'Unavailable';
   }
   const parsed = new Date(value);
@@ -19,7 +19,7 @@ const formatSlot = (value?: string): string => {
   return parsed.toLocaleString();
 };
 
-export function ServiceBookingModal({ vehicleId, onClose, onSuccess }: ServiceBookingModalProps) {
+export function ServiceBookingModal({ vehicleId, onClose, onSuccess }) {
   const { user } = useAuth();
 
   const [date, setDate] = useState('');
@@ -34,25 +34,25 @@ export function ServiceBookingModal({ vehicleId, onClose, onSuccess }: ServiceBo
   const canMakeDecision = recommendation?.status === 'recommended';
   const confirmationMethod = String(
     recommendation?.customer_confirmation_method ||
-      (result?.email_confirmation ? 'email' : result?.sms_confirmation ? 'sms' : ''),
+      (result?.email_confirmation ? 'email' ),
   )
     .trim()
     .toLowerCase();
   const confirmationChannel =
-    confirmationMethod === 'email' ? 'email' : confirmationMethod === 'sms' ? 'SMS' : 'customer';
+    confirmationMethod === 'email' ? 'email' === 'sms' ? 'SMS' 
   const confirmationAction =
     confirmationMethod === 'email'
       ? 'clicks YES in the confirmation email'
-      : confirmationMethod === 'sms'
+      === 'sms'
       ? 'replies YES by SMS'
-      : 'confirms the request';
+      
 
   const suggestedBy = useMemo(() => {
     return user?.email || 'vehicle-health-ui';
   }, [user?.email]);
 
   const createRecommendation = async () => {
-    if (!date) {
+    if (date) {
       setErrorMessage('Please pick a date before requesting recommendation.');
       return;
     }
@@ -62,23 +62,23 @@ export function ServiceBookingModal({ vehicleId, onClose, onSuccess }: ServiceBo
     try {
       const response = await api.createSchedulingRecommendation({
         vehicleId,
-        serviceDate: date,
+        serviceDate,
         notes,
-        priority: 'high',
+        priority,
         suggestedBy,
         recipient,
       });
       setResult(response);
       onSuccess();
     } catch (error) {
-      setErrorMessage(error instanceof Error ? error.message : 'Failed to create recommendation');
+      setErrorMessage(error instanceof Error ? error.message );
     } finally {
       setLoading(false);
     }
   };
 
-  const decideRecommendation = async (action: 'approve' | 'reject') => {
-    if (!recommendation) {
+  const decideRecommendation = async (action) => {
+    if (recommendation) {
       return;
     }
 
@@ -88,7 +88,7 @@ export function ServiceBookingModal({ vehicleId, onClose, onSuccess }: ServiceBo
       const response =
         action === 'approve'
           ? await api.approveRecommendation(recommendation.recommendation_id, user?.email, notes)
-          : await api.rejectRecommendation(recommendation.recommendation_id, user?.email, notes);
+          , user?.email, notes);
 
       setResult(response);
       onSuccess();
@@ -99,7 +99,7 @@ export function ServiceBookingModal({ vehicleId, onClose, onSuccess }: ServiceBo
         }, 1600);
       }
     } catch (error) {
-      setErrorMessage(error instanceof Error ? error.message : 'Failed to submit decision');
+      setErrorMessage(error instanceof Error ? error.message );
     } finally {
       setLoading(false);
     }
@@ -120,7 +120,7 @@ export function ServiceBookingModal({ vehicleId, onClose, onSuccess }: ServiceBo
             Preparing recommendation for {vehicleId}. This creates an approval alert before booking.
           
 
-          {!recommendation ? (
+          {recommendation ? (
             <>
               
                 Target Service Date
@@ -147,10 +147,10 @@ export function ServiceBookingModal({ vehicleId, onClose, onSuccess }: ServiceBo
                void createRecommendation()}
                 disabled={loading}
               >
-                {loading ? 'Creating Recommendation...' : 'Send Approval Alert'}
+                {loading ? 'Creating Recommendation...' 
               
             
-          ) : (
+          ) 
             
               
                 Recommendation Created
@@ -161,16 +161,16 @@ export function ServiceBookingModal({ vehicleId, onClose, onSuccess }: ServiceBo
 
               
                 
-                  Suggested slot: {formatSlot(recommendation.recommended_start)}
+                  Suggested slot)}
                 
                 
-                  Duration: {recommendation.estimated_duration_hours}h
+                  Duration
                 
                 
-                  Priority: {String(recommendation.priority || 'medium').toUpperCase()}
+                  Priority).toUpperCase()}
                 
                 
-                  Status: {String(result?.status || recommendation.status).toUpperCase()}
+                  Status).toUpperCase()}
                 
               
 
@@ -180,19 +180,19 @@ export function ServiceBookingModal({ vehicleId, onClose, onSuccess }: ServiceBo
                     
                     Booking Confirmed
                   
-                  Booking ID: {result.booking_id}
+                  Booking ID
                 
-              ) : result?.status === 'conflict' ? (
+              ) === 'conflict' ? (
                 
                   
                     
                     Slot conflict detected
                   
                   {result.alternative_start && (
-                    Alternative: {formatSlot(result.alternative_start)}
+                    Alternative)}
                   )}
                 
-              ) : result?.status === 'pending_customer_confirmation' ? (
+              ) === 'pending_customer_confirmation' ? (
                 
                   
                     
@@ -202,7 +202,7 @@ export function ServiceBookingModal({ vehicleId, onClose, onSuccess }: ServiceBo
                     Booking will be created only after customer {confirmationAction}.
                   
                 
-              ) : (
+              ) 
                 
                   
                     
@@ -223,7 +223,7 @@ export function ServiceBookingModal({ vehicleId, onClose, onSuccess }: ServiceBo
                     Reject
                   
                 
-              ) : (
+              ) 
                 
                   Close
                 
