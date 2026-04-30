@@ -1,0 +1,9 @@
+import * from "react";
+
+import { cn } from "./utils";
+
+function Input({ className, type, ...props }: React.ComponentProps) {
+  return ();
+}
+
+export { Input };
